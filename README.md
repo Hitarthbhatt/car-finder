@@ -34,7 +34,7 @@ npm run build
 - A grey dash means the source did not say if the car has the feature. It does not count in the score.
 - Safety stars come from Bharat NCAP, or Global NCAP when Bharat NCAP has not tested the car. "Not crash tested" means no published result for the current car.
 - A "Similar car" tag means no free photo of that car exists yet, so a related car is shown.
-- Photos must show the current shape of a car. A car with no such free photo shows a YouTube video of the current car instead, with the channel's name.
+- Photos must show the current shape of a car. A car with no such free photo says "No photo yet" and links to the company's website.
 - Photos load live from Wikimedia Commons, so they need internet. Keep the photographer credit under each photo.
 - Car makers block their websites from being shown inside another page, so the app links to them instead.
 - Your choices are saved only in your own browser, so each phone or laptop keeps its own.

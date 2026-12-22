@@ -312,8 +312,10 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.hondacarindia.com/",
-    photos: [],
-    video: { id: "W3U1hsZNg5c", by: "CarWale" },
+    photos: [
+      { label: "Front", file: "Honda City GN2 FL2 1.5 V Crystal Black Pearl 01.jpg", by: "Ethan Llamas", licence: "CC BY-SA 4.0", width: 1280, note: "This is the 2026 City, photographed in the Philippines. Small details can differ in India." },
+      { label: "Back", file: "Honda City GN2 FL2 1.5 V Crystal Black Pearl 02.jpg", by: "Ethan Llamas", licence: "CC BY-SA 4.0", width: 1280, note: "This is the 2026 City, photographed in the Philippines. Small details can differ in India." },
+    ],
     variants: [
       { name: "V", exShowroom: 14.59, engine: "1.5 petrol, CVT" },
       { name: "ZX", exShowroom: 16.55, engine: "1.5 petrol, CVT" },
@@ -371,7 +373,6 @@ export const MORE_CARS: CarData[] = [
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.hyundai.com/in/en",
     photos: [],
-    video: { id: "Z8l9SXRnJ7k", by: "CarWale" },
     variants: [
       { name: "Prestige DCT 7 seat", exShowroom: 18.08, engine: "1.5 turbo petrol, DCT" },
     ],
@@ -551,8 +552,10 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.hyundai.com/in/en",
-    photos: [],
-    video: { id: "UU2LNgISrlk", by: "CarWale" },
+    photos: [
+      { label: "Front", file: "Hyundai i20 1.0 T-GDI Trend (III, Facelift) – f 09022025.jpg", by: "© M 93", licence: "CC BY-SA 3.0 DE", width: 1280, note: "This is the current i20, photographed in Europe. Small details can differ in India." },
+      { label: "Back", file: "Hyundai i20 1.0 T-GDI Trend (III, Facelift) – h 09022025.jpg", by: "© M 93", licence: "CC BY-SA 3.0 DE", width: 1280, note: "This is the current i20, photographed in Europe. Small details can differ in India." },
+    ],
     variants: [
       { name: "Sportz", exShowroom: 8.88, engine: "1.2 petrol, CVT" },
       { name: "Sportz (O)", exShowroom: 9.32, engine: "1.2 petrol, CVT" },
@@ -1284,7 +1287,6 @@ export const MORE_CARS: CarData[] = [
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://auto.mahindra.com/",
     photos: [],
-    video: { id: "zj4BDebFwp0", by: "CarWale" },
     variants: [
       { name: "AX3", exShowroom: 17.88, engine: "2.0 turbo petrol, AT" },
       { name: "AX5", exShowroom: 19.38, engine: "2.0 turbo petrol, AT" },
@@ -1768,7 +1770,6 @@ export const MORE_CARS: CarData[] = [
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.nexaexperience.com/",
     photos: [],
-    video: { id: "6oq6Ls2cJa8", by: "CarWale" },
     variants: [
       { name: "Zeta", exShowroom: 13.02, engine: "1.5 petrol, AT" },
       { name: "Alpha", exShowroom: 13.99, engine: "1.5 petrol, AT" },
@@ -1949,7 +1950,6 @@ export const MORE_CARS: CarData[] = [
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.mgmotor.co.in/vehicles/mghector",
     photos: [],
-    video: { id: "MwB9gRQsRW4", by: "carandbike" },
     variants: [
       { name: "Petrol Smart Pro", exShowroom: 17.15, engine: "1.5 turbo petrol, CVT" },
       { name: "Petrol Sharp Pro", exShowroom: 18.75, engine: "1.5 turbo petrol, CVT" },
@@ -2442,7 +2442,6 @@ export const MORE_CARS: CarData[] = [
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.skoda-auto.co.in/models/kushaq/kushaq",
     photos: [],
-    video: { id: "qw4b_VBRmb0", by: "CarWale" },
     variants: [
       { name: "Classic+ 1.0 TSI AT", exShowroom: 13.04, engine: "1.0 turbo petrol, AT" },
       { name: "Signature 1.0 TSI AT", exShowroom: 15.69, engine: "1.0 turbo petrol, AT" },
@@ -2630,7 +2629,6 @@ export const MORE_CARS: CarData[] = [
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://cars.tatamotors.com/",
     photos: [],
-    video: { id: "Z8CWnnfCC5w", by: "CarWale" },
     variants: [
       { name: "Pure", exShowroom: 7.72, engine: "1.2 petrol, AMT" },
       { name: "Pure S", exShowroom: 8.02, engine: "1.2 petrol, AMT" },
@@ -2885,8 +2883,9 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://cars.tatamotors.com/",
-    photos: [],
-    video: { id: "1V5_AqYuHLU", by: "CarWale" },
+    photos: [
+      { label: "Back", file: "Tata Nexon 2023 Rear View 2.jpg", by: "Harshvyas1001", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the petrol Nexon, not the electric one." },
+    ],
     variants: [
       { name: "Creative+ MR", exShowroom: 12.49, engine: "30 kWh battery, 275 km claimed range" },
       { name: "Creative 45", exShowroom: 14.34, engine: "45 kWh battery, 489 km claimed range" },
@@ -2947,8 +2946,9 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://cars.tatamotors.com/",
-    photos: [],
-    video: { id: "smHtkvD4icM", by: "CarWale" },
+    photos: [
+      { label: "Similar car", file: "4th International Auto Show, Bangalore (2025) 107.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280, note: "This is the electric Punch EV. No free photo of the current petrol Punch exists yet.", similar: true },
+    ],
     variants: [
       { name: "Pure+", exShowroom: 7.8, engine: "1.2 petrol, AMT" },
       { name: "Pure+ S", exShowroom: 8.15, engine: "1.2 petrol, AMT" },
@@ -3193,7 +3193,6 @@ export const MORE_CARS: CarData[] = [
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://cars.tatamotors.com/",
     photos: [],
-    video: { id: "3AZEaEWbTBE", by: "CarWale" },
     variants: [
       { name: "Smart 19", exShowroom: 6.99, engine: "19.2 kWh battery, 226 km claimed range" },
       { name: "Pure Plus 19", exShowroom: 8.64, engine: "19.2 kWh battery, 226 km claimed range" },
@@ -3253,7 +3252,6 @@ export const MORE_CARS: CarData[] = [
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://cars.tatamotors.com/",
     photos: [],
-    video: { id: "hHuh5fQEoVk", by: "Saurabh Singh Car" },
     variants: [
       { name: "XE", exShowroom: 12.49, engine: "26 kWh battery, 315 km claimed range" },
       { name: "XT", exShowroom: 12.99, engine: "26 kWh battery, 315 km claimed range" },
@@ -3974,7 +3972,6 @@ export const MORE_CARS: CarData[] = [
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.hyundai.com/in/en",
     photos: [],
-    video: { id: "18NKekASWrI", by: "MotorVoyage" },
     variants: [
       { name: "HX3", exShowroom: 6.99, engine: "1.2 petrol, AMT" },
       { name: "HX4+", exShowroom: 8.14, engine: "1.2 petrol, AMT" },
@@ -4097,7 +4094,6 @@ export const MORE_CARS: CarData[] = [
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.hyundai.com/in/en",
     photos: [],
-    video: { id: "zZzCT1aZPns", by: "CarWale" },
     variants: [
       { name: "SX+", exShowroom: 8.42, engine: "1.2 petrol, AMT" },
     ],
@@ -4334,7 +4330,6 @@ export const MORE_CARS: CarData[] = [
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://cars.tatamotors.com/",
     photos: [],
-    video: { id: "3AZEaEWbTBE", by: "CarWale" },
     variants: [
       { name: "Pure Plus A", exShowroom: 7.11, engine: "1.2 petrol, AMT" },
       { name: "Pure CNG", exShowroom: 7.13, engine: "1.2 petrol and CNG, AMT" },

@@ -24,12 +24,6 @@ export interface Photo {
   similar?: boolean
 }
 
-/** A YouTube video of the current car. It plays from YouTube; no copy is kept in this project. */
-export interface Video {
-  id: string
-  by: string
-}
-
 export interface Variant {
   name: string
   exShowroom: number
@@ -47,8 +41,6 @@ export interface Car {
   priceSource: string
   officialUrl: string
   photos: Photo[]
-  /** Used when no free photo of the current shape exists. */
-  video?: Video
   variants: Variant[]
   features: Record<FeatureId, string>
 }

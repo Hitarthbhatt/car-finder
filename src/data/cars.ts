@@ -301,7 +301,6 @@ const LIST: CarData[] = [
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.hondacarindia.com/honda-elevate",
     photos: [],
-    video: { id: "3-73aT3-7D4", by: "CarWale" },
     variants: [
       { name: "V", exShowroom: 13.87, engine: "1.5 petrol, CVT" },
       { name: "VX", exShowroom: 15.47, engine: "1.5 petrol, CVT" },
@@ -426,7 +425,6 @@ const LIST: CarData[] = [
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.marutisuzuki.com/brezza",
     photos: [],
-    video: { id: "XqWd140cGXI", by: "CarWale" },
     variants: [
       { name: "VXi", exShowroom: 10.61, engine: "1.5 petrol, AT" },
       { name: "ZXi", exShowroom: 11.9, engine: "1.5 petrol, AT" },
