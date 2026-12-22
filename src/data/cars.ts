@@ -17,7 +17,6 @@ const LIST: CarData[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2025 now",
     officialUrl: "https://cars.tatamotors.com/sierra/ice.html",
     photos: [
       { label: "Front", file: "Tata Sierra (Yellow), Bengaluru (2026).jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
@@ -91,7 +90,6 @@ const LIST: CarData[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2026 now, 2023 facelift, 2019 first",
     officialUrl: "https://www.kia.com/in/our-vehicles/seltos/showroom.html",
     photos: [
       { label: "Front", file: "Kia Seltos (Blue) – Front.png", by: "Raszbeary", licence: "CC BY 4.0", width: 1280, note: "This photo may show a model sold outside India." },
@@ -165,7 +163,6 @@ const LIST: CarData[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2024 now, 2020 second, 2015 first",
     officialUrl: "https://www.hyundai.com/in/en/find-a-car/creta/highlights",
     photos: [
       { label: "Front", file: "2024 Hyundai Creta 1.5 MPi SX(O) (India) front view.png", by: "CARS WORLD Kannada", licence: "CC BY 3.0", width: 1280 },
@@ -229,7 +226,6 @@ const LIST: CarData[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2025 now",
     officialUrl: "https://www.marutisuzuki.com/victoris",
     photos: [
       { label: "Front", file: "Suzuki Victoris CBG.jpg", by: "TTTNIS", licence: "CC0", width: 1280, note: "This is a show car with stickers on it." },
@@ -303,7 +299,6 @@ const LIST: CarData[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2026 now, 2023 first",
     officialUrl: "https://www.hondacarindia.com/honda-elevate",
     photos: [
       { label: "Front", file: "2023 Honda Elevate VX (India) front view.jpg", by: "Hulchul TV", licence: "CC BY 3.0", width: 960, note: "This photo shows the car before the 2026 update." },
@@ -365,7 +360,6 @@ const LIST: CarData[] = [
     segment: "compact",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2024 now, 2019 as XUV300",
     officialUrl: "https://auto.mahindra.com/suv/xuv3xo/X3XO.html",
     photos: [
       { label: "Front", file: "2025 Mahindra XUV 3XO AX7L front.jpg", by: "LuvsMG481", licence: "CC BY-SA 4.0", width: 1280 },
@@ -431,11 +425,9 @@ const LIST: CarData[] = [
     segment: "compact",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2026 now, 2022 second, 2016 first",
     officialUrl: "https://www.marutisuzuki.com/brezza",
     photos: [
       { label: "Front", file: "2022 Maruti Suzuki Brezza ZXi+ (India) front view 01.png", by: "DriveSpark", licence: "CC BY 3.0", width: 1280, note: "This photo shows the car before the 2026 update." },
-      { label: "Back", file: "2022 Maruti Suzuki Brezza ZXi+ (India) rear view 01.png", by: "DriveSpark", licence: "CC BY 3.0", width: 1280, note: "This photo shows the car before the 2026 update." },
     ],
     variants: [
       { name: "VXi", exShowroom: 10.61, engine: "1.5 petrol, AT" },
@@ -492,12 +484,9 @@ const LIST: CarData[] = [
     segment: "compact",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2023 now, 2017 first",
     officialUrl: "https://cars.tatamotors.com/nexon/ice.html",
     photos: [
-      { label: "Front", file: "2023 Tata Nexon XZA+ front view.jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the older shape. The current car looks different." },
-      { label: "Back", file: "2023 Tata Nexon XZA+ rear view.jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the older shape. The current car looks different." },
-      { label: "2017 original", file: "Tata Nexon Blue Dual Tone.jpg", by: "Keithkberger", licence: "Public domain", width: 1280, note: "This is the first Nexon, sold used only." },
+      { label: "Back", file: "Tata Nexon 2023 Rear View 2.jpg", by: "Harshvyas1001", licence: "CC BY-SA 4.0", width: 1280 },
     ],
     variants: [
       { name: "Smart+", exShowroom: 8.92, engine: "1.2 turbo petrol, AMT" },

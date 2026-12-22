@@ -67,9 +67,12 @@ describe('car list', () => {
   it('has a photo with a credit for every car, and explains photos of similar cars', () => {
     for (const c of CARS) {
       expect(c.photos.length, c.name).toBeGreaterThan(0)
+      // An old shape is only used when it is the car's only photo.
+      if (c.photos.some((p) => /older|before the|had before/.test(p.note ?? ''))) expect(c.photos.length, c.name).toBe(1)
       for (const p of c.photos) {
         expect(p.by && p.licence, `${c.name} ${p.file}`).toBeTruthy()
         if (p.similar) expect(p.note, c.name).toBeTruthy()
+        expect(p.label, c.name).toMatch(/^(Front|Back|Side|Another angle|Front, second photo|Similar car)$/)
       }
     }
   })

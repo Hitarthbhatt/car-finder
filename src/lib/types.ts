@@ -39,7 +39,6 @@ export interface Car {
   electric?: boolean
   gstPercent: number
   priceSource: string
-  versions: string
   officialUrl: string
   photos: Photo[]
   variants: Variant[]

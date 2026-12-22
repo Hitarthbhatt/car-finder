@@ -15,7 +15,6 @@ export const MORE_CARS: CarData[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2023 now, first version",
     officialUrl: "https://www.citroen.in/models/aircross.html",
     photos: [
       { label: "Front", file: "2023 Citroën C3 Aircross 1.2 CC24 (Indonesia) front view.jpg", by: "Andra Febrian", licence: "CC BY-SA 4.0", width: 1280 },
@@ -74,7 +73,6 @@ export const MORE_CARS: CarData[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2024 now, first version",
     officialUrl: "https://www.citroen.in/models/basalt.html",
     photos: [
       { label: "Front", file: "4th International Auto Show, Bangalore (2025) 75.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
@@ -135,7 +133,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2023 now, first version",
     officialUrl: "https://www.citroen.in/",
     photos: [
       { label: "Front", file: "Citroen C3 CC21 front 20230524.jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the petrol C3. The electric one looks almost the same." },
@@ -196,7 +193,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://www.hondacarindia.com/",
     photos: [
       { label: "Front", file: "Honda 0 α Prototype.jpg", by: "TTTNIS", licence: "CC0", width: 1280, note: "This photo shows the prototype." },
@@ -255,7 +251,6 @@ export const MORE_CARS: CarData[] = [
     segment: "sedan",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://www.hondacarindia.com/",
     photos: [
       { label: "Front", file: "2024 Honda Amaze ZX.png", by: "Ashwin's Garage", licence: "CC BY 3.0", width: 1280 },
@@ -316,11 +311,9 @@ export const MORE_CARS: CarData[] = [
     segment: "sedan",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2020 now, 2014 and 2008 before it, 1998 original",
     officialUrl: "https://www.hondacarindia.com/",
     photos: [
       { label: "Front", file: "2022 Honda City ZX i-VTEC (India) front view (cropped).jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
-      { label: "Back", file: "2022 Honda City ZX i-VTEC (India) rear view.jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
     ],
     variants: [
       { name: "V", exShowroom: 14.59, engine: "1.5 petrol, CVT" },
@@ -377,11 +370,9 @@ export const MORE_CARS: CarData[] = [
     segment: "family",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2024 facelift now, 2021 original",
     officialUrl: "https://www.hyundai.com/in/en",
     photos: [
       { label: "Front", file: "2021 Hyundai Alcazar 2.0 Signature (India) front view.png", by: "Hindi DriveSpark", licence: "CC BY 3.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
-      { label: "Back", file: "2021 Hyundai Alcazar 2.0 Signature (India) rear view.png", by: "Hindi DriveSpark", licence: "CC BY 3.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
     ],
     variants: [
       { name: "Prestige DCT 7 seat", exShowroom: 18.08, engine: "1.5 turbo petrol, DCT" },
@@ -436,7 +427,6 @@ export const MORE_CARS: CarData[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://www.hyundai.com/in/en",
     photos: [
       { label: "Front", file: "Hyundai Bayon 1.0 T-GDI Prime (Facelift) – f 07072024.jpg", by: "© M 93", licence: "CC BY-SA 3.0 de", width: 1280, note: "This is the European Bayon. The Indian car may look different." },
@@ -502,7 +492,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2025 now, first version",
     officialUrl: "https://www.hyundai.com/in/en",
     photos: [
       { label: "Front", file: "Hyundai Creta Electric SU2 EV PE.jpg", by: "Avante2025", licence: "CC BY 4.0", width: 1280 },
@@ -563,11 +552,9 @@ export const MORE_CARS: CarData[] = [
     segment: "hatchback",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2020 now, 2014 before it, 2008 original",
     officialUrl: "https://www.hyundai.com/in/en",
     photos: [
       { label: "Front", file: "2020 Hyundai i20 1.5 Asta (O) Diesel (India) front view.png", by: "The Drivers Hub", licence: "CC BY 3.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
-      { label: "Back", file: "2020 Hyundai i20 1.5 Asta (O) Diesel (India) rear view.png", by: "The Drivers Hub", licence: "CC BY 3.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
     ],
     variants: [
       { name: "Sportz", exShowroom: 8.88, engine: "1.2 petrol, CVT" },
@@ -626,11 +613,9 @@ export const MORE_CARS: CarData[] = [
     segment: "compact",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2025 now, 2019 original",
     officialUrl: "https://www.hyundai.com/in/en",
     photos: [
-      { label: "Front", file: "20190710 hyundai venue front side.jpg", by: "Ki hoon", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
-      { label: "Back", file: "20190710 Hyundai Venue Rear Side.jpg", by: "Ki hoon", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
+      { label: "Front", file: "4th International Auto Show, Bangalore (2025) 07.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
     ],
     variants: [
       { name: "HX5", exShowroom: 10.95, engine: "1.0 turbo petrol, DCT" },
@@ -691,7 +676,6 @@ export const MORE_CARS: CarData[] = [
     segment: "sedan",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://www.hyundai.com/in/en",
     photos: [
       { label: "Side", file: "Hyundai Verna SX Turbo 02.jpg", by: "Siddharth Antre", licence: "CC BY-SA 3.0", width: 1280 },
@@ -754,7 +738,6 @@ export const MORE_CARS: CarData[] = [
     segment: "family",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2025 now, first version",
     officialUrl: "https://www.kia.com/in/home.html",
     photos: [
       { label: "Back", file: "2025 kia Carens Clavis Facelift 1.5 T-GDi 7DCT (2).jpg", by: "Avante2025", licence: "CC BY 4.0", width: 1280 },
@@ -818,7 +801,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2025 now, first version",
     officialUrl: "https://www.kia.com/in/home.html",
     photos: [
       { label: "Back", file: "2025 kia Carens Clavis Facelift 1.5 T-GDi 7DCT (2).jpg", by: "Avante2025", licence: "CC BY 4.0", width: 1280, note: "This photo shows the petrol Carens Clavis." },
@@ -878,10 +860,10 @@ export const MORE_CARS: CarData[] = [
     segment: "compact",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2024 facelift now, 2020 original",
     officialUrl: "https://www.kia.com/in/home.html",
     photos: [
-      { label: "Front", file: "2021 Kia Sonet 1.5 Premiere (Indonesia) front view 02.jpg", by: "Andra Febrian", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
+      { label: "Front", file: "4th International Auto Show, Bangalore (2025) 97.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
+      { label: "Back", file: "2025 Kia Sonet 1.5 EX in Vivid Red, rear right, 07-19-2024.jpg", by: "Ethan Llamas", licence: "CC BY-SA 4.0", width: 1280, note: "This is the same Sonet, sold outside India." },
     ],
     variants: [
       { name: "HTK (O)", exShowroom: 10.0, engine: "1.0 turbo petrol, DCT" },
@@ -940,7 +922,6 @@ export const MORE_CARS: CarData[] = [
     segment: "compact",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2025 now, first version",
     officialUrl: "https://www.kia.com/in/home.html",
     photos: [
       { label: "Front", file: "2025 Kia Syros 1.5 HTX+ (O) (India) front view 01.jpg", by: "The Drivers Hub", licence: "CC BY 3.0", width: 1280 },
@@ -1002,7 +983,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://www.kia.com/in/home.html",
     photos: [
       { label: "Front", file: "2025 Kia Syros 1.5 HTX+ (O) (India) front view 01.jpg", by: "The Drivers Hub", licence: "CC BY 3.0", width: 1280, note: "This photo shows the Syros with an engine, not the electric one." },
@@ -1066,7 +1046,6 @@ export const MORE_CARS: CarData[] = [
     segment: "large",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2022 now, 2002 original Scorpio",
     officialUrl: "https://auto.mahindra.com/",
     photos: [
       { label: "Front", file: "2024 Mahindra Scorpio Z8L front.jpg", by: "LuvsMG481", licence: "CC BY-SA 4.0", width: 1280 },
@@ -1126,11 +1105,9 @@ export const MORE_CARS: CarData[] = [
     segment: "compact",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2020 now, 2010 original",
     officialUrl: "https://auto.mahindra.com/",
     photos: [
       { label: "Front", file: "4th International Auto Show, Bangalore (2025) 145.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
-      { label: "First version", file: "Mahindra Thar in dark red.jpg", by: "Arjun Mohan", licence: "CC BY-SA 2.0", width: 1280, note: "This is the older Thar, sold used only." },
     ],
     variants: [
       { name: "LXT AT RWD", exShowroom: 14.77, engine: "2.0 turbo petrol, AT" },
@@ -1188,7 +1165,6 @@ export const MORE_CARS: CarData[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2024 now, first version",
     officialUrl: "https://auto.mahindra.com/",
     photos: [
       { label: "Front", file: "Mahindra Thar ROXX on rocks (cropped).jpg", by: "The Drivers Hub", licence: "CC BY 4.0", width: 1280 },
@@ -1251,7 +1227,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://auto.mahindra.com/",
     photos: [
       { label: "Front", file: "Royal Meenakshi Mall, Bannerghatta Road, Bengaluru (2026) 17.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the XUV 3XO with an engine, not the electric one." },
@@ -1310,7 +1285,6 @@ export const MORE_CARS: CarData[] = [
     segment: "large",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://auto.mahindra.com/",
     photos: [
       { label: "Front", file: "2023 Mahindra XUV700 AX7L front.jpg", by: "LuvsMG481", licence: "CC BY-SA 4.0", width: 1280, note: "This is the XUV700, the name this car had before the 2026 update. The current front looks different." },
@@ -1370,7 +1344,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2023 now, first version",
     officialUrl: "https://auto.mahindra.com/",
     photos: [
       { label: "Front", file: "2023 Mahindra XUV 400 EL EV , Ashiana Brahmananda, Jamshedpur, Jharkhand, India ( Ank Kumar, Infosys Limited ) 01.jpg", by: "Ank Kumar", licence: "CC BY-SA 4.0", width: 1280 },
@@ -1430,7 +1403,6 @@ export const MORE_CARS: CarData[] = [
     segment: "hatchback",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://www.nexaexperience.com/",
     photos: [
       { label: "Front", file: "2022 Maruti Suzuki Baleno Alpha (India) front view.jpg", by: "Milind Kwatra", licence: "CC BY 3.0", width: 1280 },
@@ -1494,7 +1466,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://www.nexaexperience.com/",
     photos: [
       { label: "Front", file: "2025 Suzuki e Vitara front view.jpg", by: "La Revue Automobile", licence: "CC BY 3.0", width: 1280 },
@@ -1554,7 +1525,6 @@ export const MORE_CARS: CarData[] = [
     segment: "family",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2018 now, 2012 original",
     officialUrl: "https://www.marutisuzuki.com/",
     photos: [
       { label: "Front", file: "2019 Suzuki Ertiga GX (Indonesia) front view.jpg", by: "Andra Febrian", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows a car sold in Indonesia." },
@@ -1614,7 +1584,6 @@ export const MORE_CARS: CarData[] = [
     segment: "compact",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2023 now, first version",
     officialUrl: "https://www.nexaexperience.com/",
     photos: [
       { label: "Front", file: "2024 Suzuki Fronx.jpg", by: "TTTNIS", licence: "CC0", width: 1280 },
@@ -1675,7 +1644,6 @@ export const MORE_CARS: CarData[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2022 now",
     officialUrl: "https://www.nexaexperience.com/",
     photos: [
       { label: "Front", file: "2022 Maruti Suzuki Grand Vitara Zeta Smart Hybrid (India) front view.jpg", by: "Siddharth Antre", licence: "CC BY 3.0", width: 1280 },
@@ -1744,7 +1712,6 @@ export const MORE_CARS: CarData[] = [
     segment: "compact",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2023 now, first version in India",
     officialUrl: "https://www.nexaexperience.com/",
     photos: [
       { label: "Front", file: "2025 Suzuki Jimny Nomade FC.jpg", by: "TTTNIS", licence: "CC0", width: 1280, note: "This is the same 5-door car, sold in Japan as the Jimny Nomade." },
@@ -1803,7 +1770,6 @@ export const MORE_CARS: CarData[] = [
     segment: "family",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2019 now, first version",
     officialUrl: "https://www.nexaexperience.com/",
     photos: [
       { label: "Front", file: "Maruti Suzuki XL6 (front).jpg", by: "Agratsa", licence: "CC BY-SA 4.0", width: 1280, note: "This photo is from 2020. The current car looks a little different." },
@@ -1863,7 +1829,6 @@ export const MORE_CARS: CarData[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2021 now, first version",
     officialUrl: "https://www.mgmotor.co.in/",
     photos: [
       { label: "Front", file: "2021 MG Astor Sharp 220 Turbo (India) front view.png", by: "DriveSpark", licence: "CC BY 3.0", width: 1280 },
@@ -1925,7 +1890,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2023 now, first version",
     officialUrl: "https://www.mgmotor.co.in/",
     photos: [
       { label: "Side", file: "MG Comet EV side view.jpg", by: "Saiphani02", licence: "CC BY-SA 4.0", width: 1280 },
@@ -1988,7 +1952,6 @@ export const MORE_CARS: CarData[] = [
     segment: "large",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2019 original, updated since",
     officialUrl: "https://www.mgmotor.co.in/vehicles/mghector",
     photos: [
       { label: "Front", file: "MG(Morris Garages) Hector SUV in Jamshedpur, Jharkhand, India (Ank Kumar, Infosys Limited)) 01.jpg", by: "Ank Kumar", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
@@ -2051,7 +2014,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://www.mgmotor.co.in/",
     photos: [
       { label: "Front", file: "Wuling Starlight 560 005.jpg", by: "JustAnotherCarDesigner", licence: "CC0", width: 1280, note: "This is the same car, sold abroad as the Wuling Starlight 560." },
@@ -2111,7 +2073,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2024 now, first version",
     officialUrl: "https://www.mgmotor.co.in/",
     photos: [
       { label: "Front", file: "2024 Wuling Cloud EV in Pristine White taken in Bandung, West Java 40173 01.jpg", by: "MoCars", licence: "CC0", width: 1280, note: "This is the same car, sold abroad as the Wuling Cloud EV." },
@@ -2176,7 +2137,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://www.mgmotor.co.in/",
     photos: [
       { label: "Front", file: "2023 MG ZS EV AZS1 Essence front.jpg", by: "LuvsMG481", licence: "CC BY-SA 4.0", width: 1280 },
@@ -2236,7 +2196,6 @@ export const MORE_CARS: CarData[] = [
     segment: "compact",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2024 facelift now, 2020 original",
     officialUrl: "https://www.nissan.in/",
     photos: [
       { label: "Front", file: "Nissan Magnite Kuro.jpg", by: "Ganesh Mohan T", licence: "CC BY-SA 4.0", width: 1280 },
@@ -2303,7 +2262,6 @@ export const MORE_CARS: CarData[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://www.nissan.in/",
     photos: [
       { label: "Similar car", file: "Renault Duster TCe 160 Iconic (III) – f 29112026.jpg", by: "© M 93", licence: "CC BY-SA 3.0 de", width: 1280, note: "This is the Renault Duster, which the Tekton is based on. No free photo of the Tekton exists yet.", similar: true },
@@ -2364,7 +2322,6 @@ export const MORE_CARS: CarData[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2026 now, 2012 original",
     officialUrl: "https://www.renault.co.in/cars/renault-duster.html",
     photos: [
       { label: "Front", file: "Renault Duster TCe 160 Iconic (III) – f 29112026.jpg", by: "© M 93", licence: "CC BY-SA 3.0 de", width: 1280, note: "This photo shows a car sold outside India." },
@@ -2428,12 +2385,10 @@ export const MORE_CARS: CarData[] = [
     segment: "compact",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2025 facelift now, 2021 original",
     officialUrl: "https://www.renault.co.in/cars/renault-kiger.html",
     photos: [
       { label: "Front", file: "4th International Auto Show, Bangalore (2025) 28.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
       { label: "Back", file: "4th International Auto Show, Bangalore (2025) 33.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
-      { label: "Older shape", file: "Renault Kiger front 20230602.jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
     ],
     variants: [
       { name: "Evolution Plus", exShowroom: 7.49, engine: "1.0 petrol, AMT" },
@@ -2491,7 +2446,6 @@ export const MORE_CARS: CarData[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2021 original, updated since",
     officialUrl: "https://www.skoda-auto.co.in/models/kushaq/kushaq",
     photos: [
       { label: "Front", file: "Skoda Kushaq Front.jpg", by: "Saiphani02", licence: "CC BY-SA 4.0", width: 1280, note: "This photo may show an older shape." },
@@ -2556,7 +2510,6 @@ export const MORE_CARS: CarData[] = [
     segment: "compact",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2025 now, first version",
     officialUrl: "https://www.skoda-auto.co.in/models/kylaq/kylaq",
     photos: [
       { label: "Front", file: "4th International Auto Show, Bangalore (2025) 81.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
@@ -2619,7 +2572,6 @@ export const MORE_CARS: CarData[] = [
     segment: "sedan",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2022 original, updated since",
     officialUrl: "https://www.skoda-auto.co.in/models/slavia/slavia",
     photos: [
       { label: "Side", file: "Skoda Slavia Side view.jpg", by: "Saiphani02", licence: "CC BY-SA 4.0", width: 1280 },
@@ -2683,7 +2635,6 @@ export const MORE_CARS: CarData[] = [
     segment: "hatchback",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2025 facelift now, 2020 original",
     officialUrl: "https://cars.tatamotors.com/",
     photos: [
       { label: "Front", file: "Tata Altroz front 20230617.jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the shape sold before the 2025 update." },
@@ -2752,7 +2703,6 @@ export const MORE_CARS: CarData[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2024 now, first version",
     officialUrl: "https://cars.tatamotors.com/",
     photos: [
       { label: "Front", file: "2025 Tata Curvv Creative+ S Petrol (India) front view.png", by: "Manish Bhardwaj", licence: "CC BY 3.0", width: 1280 },
@@ -2820,7 +2770,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2024 now, first version",
     officialUrl: "https://cars.tatamotors.com/",
     photos: [
       { label: "Back", file: "Tata Curvv.EV.jpg", by: "VideshiBhaktNRI", licence: "CC0", width: 1280 },
@@ -2880,7 +2829,6 @@ export const MORE_CARS: CarData[] = [
     segment: "large",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2023 facelift now, 2019 original",
     officialUrl: "https://cars.tatamotors.com/",
     photos: [
       { label: "Front", file: "4th International Auto Show, Bangalore (2025) 110.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the electric Harrier. The petrol car has a different grille." },
@@ -2944,7 +2892,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2023 now, 2020 original",
     officialUrl: "https://cars.tatamotors.com/",
     photos: [
       { label: "Front", file: "2020 Tata Nexon EV (India) front view.png", by: "DriveSpark", licence: "CC BY 3.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
@@ -3008,7 +2955,6 @@ export const MORE_CARS: CarData[] = [
     segment: "compact",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://cars.tatamotors.com/",
     photos: [
       { label: "Side", file: "Tata Punch Camo spotted at Visakhapatnam.jpg", by: "Adityamadhav83", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
@@ -3075,7 +3021,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://cars.tatamotors.com/",
     photos: [
       { label: "Front", file: "4th International Auto Show, Bangalore (2025) 107.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
@@ -3138,7 +3083,6 @@ export const MORE_CARS: CarData[] = [
     segment: "large",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2023 facelift now, 2021 before it, 1998 original",
     officialUrl: "https://cars.tatamotors.com/",
     photos: [
       { label: "Front", file: "4th International Auto Show, Bangalore (2025) 108.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
@@ -3199,7 +3143,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://cars.tatamotors.com/",
     photos: [
       { label: "Front", file: "Tata Sierra (Yellow), Bengaluru (2026).jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the petrol Sierra. The electric one has a different front." },
@@ -3258,7 +3201,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://cars.tatamotors.com/",
     photos: [
       { label: "Front", file: "2022 Tata Tiago XZA+ front 20230512.jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the older petrol Tiago." },
@@ -3320,7 +3262,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://cars.tatamotors.com/",
     photos: [
       { label: "Front", file: "Tata tigor.jpg", by: "Microrao", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the older petrol Tigor." },
@@ -3381,7 +3322,6 @@ export const MORE_CARS: CarData[] = [
     segment: "hatchback",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2022 now, 2019 original",
     officialUrl: "https://www.toyotabharat.com/showroom/glanza/",
     photos: [
       { label: "Front", file: "4th International Auto Show, Bangalore (2025) 112.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
@@ -3444,7 +3384,6 @@ export const MORE_CARS: CarData[] = [
     segment: "family",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2022 now, 2005 original Innova",
     officialUrl: "https://www.toyotabharat.com/",
     photos: [
       { label: "Front", file: "2022 Toyota Kijang Innova Zenix V (Indonesia) front view.jpg", by: "Andra Febrian", licence: "CC BY-SA 4.0", width: 1280, note: "This is the same car, sold in Indonesia as the Innova Zenix." },
@@ -3505,7 +3444,6 @@ export const MORE_CARS: CarData[] = [
     segment: "family",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2023 now, first version",
     officialUrl: "https://www.toyotabharat.com/showroom/rumion/",
     photos: [
       { label: "Front", file: "The Right Front Three Quarter image of the Toyota Rumion.jpg", by: "Super cool Ian", licence: "CC BY-SA 4.0", width: 1280 },
@@ -3565,7 +3503,6 @@ export const MORE_CARS: CarData[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2022 now, first version",
     officialUrl: "https://www.toyotabharat.com/showroom/urbancruiser-hyryder/",
     photos: [
       { label: "Front", file: "2022 Toyota Urban Cruiser Hyryder V Hybrid (India) front view.jpg", by: "DriveSpark", licence: "CC BY 3.0", width: 1280 },
@@ -3629,7 +3566,6 @@ export const MORE_CARS: CarData[] = [
     segment: "compact",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2024 now, first version",
     officialUrl: "https://www.toyotabharat.com/",
     photos: [
       { label: "Front", file: "4th International Auto Show, Bangalore (2025) 113.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
@@ -3692,7 +3628,6 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    versions: "the current one is listed here",
     officialUrl: "https://vinfastauto.in/",
     photos: [
       { label: "Front", file: "4th International Auto Show, Bangalore (2025) 176.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
@@ -3751,7 +3686,6 @@ export const MORE_CARS: CarData[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2021 original, updated since",
     officialUrl: "https://www.volkswagen.co.in/en/models/taigun.html",
     photos: [
       { label: "Front", file: "Volkswagen Taigun front 20230528.jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280 },
@@ -3814,7 +3748,6 @@ export const MORE_CARS: CarData[] = [
     segment: "sedan",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2022 now, first version",
     officialUrl: "https://www.volkswagen.co.in/en/models/virtus.html",
     photos: [
       { label: "Front", file: "2023 Volkswagen Virtus Topline front 20230520.jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280 },
@@ -3877,7 +3810,6 @@ export const MORE_CARS: CarData[] = [
     segment: "family",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2026 now, first version",
     officialUrl: "https://www.nissan.in/",
     photos: [
       { label: "Similar car", file: "4th International Auto Show, Bangalore (2025) 26.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280, note: "This is the Renault Triber, which the Gravite is based on. No free photo of the Gravite exists yet.", similar: true },
@@ -3936,7 +3868,6 @@ export const MORE_CARS: CarData[] = [
     segment: "family",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2025 update now, 2019 first",
     officialUrl: "https://www.renault.co.in/cars/renault-triber.html",
     photos: [
       { label: "Front", file: "4th International Auto Show, Bangalore (2025) 26.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
@@ -3995,7 +3926,6 @@ export const MORE_CARS: CarData[] = [
     segment: "hatchback",
     gstPercent: 18,
     priceSource: "CarWale, Dec 2026",
-    versions: "2022 now, first in India",
     officialUrl: "https://www.citroen.in/models/c3.html",
     photos: [
       { label: "Front", file: "Citroen C3 CC21 front 20230524.jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280 },
@@ -4054,7 +3984,6 @@ export const MORE_CARS: CarData[] = [
     segment: "compact",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2026 now, 2023 first",
     officialUrl: "https://www.hyundai.com/in/en",
     photos: [
       { label: "Front", file: "2023 Hyundai Exter SX (O).png", by: "Connect2Sam", licence: "CC BY 3.0", width: 680, note: "This photo shows the 2023 shape. The 2026 update looks a little different." },
@@ -4116,7 +4045,6 @@ export const MORE_CARS: CarData[] = [
     segment: "hatchback",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2023 update now, 2019 first",
     officialUrl: "https://www.hyundai.com/in/en",
     photos: [
       { label: "Front", file: "2021 Hyundai Grand i10 Nios 1.0AT Standard red front view in Brunei.jpg", by: "AIMHO'S REBELLION 8490s", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the shape sold before the 2023 update." },
@@ -4179,7 +4107,6 @@ export const MORE_CARS: CarData[] = [
     segment: "sedan",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2023 update now, 2020 first",
     officialUrl: "https://www.hyundai.com/in/en",
     photos: [
       { label: "Front", file: "2020 Hyundai Aura Front.png", by: "Auto Zuto", licence: "CC BY-SA 4.0", width: 1000, note: "This photo shows the shape sold before the 2023 update." },
@@ -4237,7 +4164,6 @@ export const MORE_CARS: CarData[] = [
     segment: "hatchback",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2024 now, 2005 first in India",
     officialUrl: "https://www.marutisuzuki.com/",
     photos: [
       { label: "Front", file: "2025 Suzuki Swift hybrid in Flame Orange Metallic, front left, 06-06-2025.jpg", by: "Cutlass", licence: "CC0", width: 1280, note: "This is the same Swift, photographed in Ireland." },
@@ -4301,7 +4227,6 @@ export const MORE_CARS: CarData[] = [
     segment: "sedan",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2024 now, 2008 first",
     officialUrl: "https://www.marutisuzuki.com/",
     photos: [
       { label: "Front", file: "Suzuki Dzire 2024 ZXI+.jpg", by: "Sant1207ug", licence: "CC BY-SA 4.0", width: 1280 },
@@ -4363,7 +4288,6 @@ export const MORE_CARS: CarData[] = [
     segment: "hatchback",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2019 shape now, 1999 first",
     officialUrl: "https://www.marutisuzuki.com/",
     photos: [
       { label: "Back", file: "Maruti Wagon R 2019 (rear).png", by: "Agratsa", licence: "CC BY-SA 4.0", width: 1280 },
@@ -4421,7 +4345,6 @@ export const MORE_CARS: CarData[] = [
     segment: "hatchback",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2026 now, 2016 first",
     officialUrl: "https://cars.tatamotors.com/",
     photos: [
       { label: "Front", file: "2022 Tata Tiago XZA+ front 20230512.jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
@@ -4485,7 +4408,6 @@ export const MORE_CARS: CarData[] = [
     segment: "sedan",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2026 now, replaces the Tigor",
     officialUrl: "https://cars.tatamotors.com/",
     photos: [
       { label: "Similar car", file: "Tata tigor.jpg", by: "Microrao", licence: "CC BY-SA 4.0", width: 1280, note: "This is the Tigor, the car the Aeris replaced. No free photo of the Aeris exists yet.", similar: true },

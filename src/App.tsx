@@ -159,7 +159,7 @@ export function App() {
       </section>
 
       <footer className="notes">
-        {car.name} ex-showroom prices: {car.priceSource}. Versions sold: {car.versions}. Insurance and other fees are estimates. State tax uses published 2026
+        {car.name} ex-showroom prices: {car.priceSource}. Insurance and other fees are estimates. State tax uses published 2026
         rates and can change, so ask the dealer for a final quote.
       </footer>
 
