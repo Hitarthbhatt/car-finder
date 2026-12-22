@@ -74,6 +74,13 @@ describe('car list', () => {
       }
     }
   })
+  it('shows a photo or a credited video for every car, never both', () => {
+    for (const c of CARS) {
+      expect(c.photos.length > 0, c.name).toBe(!c.video)
+      if (c.video) expect(c.video.id && c.video.by, c.name).toMatch(/\S/)
+      if (c.video) expect(c.video.id, c.name).toMatch(/^[\w-]{11}$/)
+    }
+  })
   it('has no diesel', () => {
     for (const c of CARS) for (const v of c.variants) expect(`${v.name} ${v.engine}`).not.toMatch(/diesel/i)
   })
