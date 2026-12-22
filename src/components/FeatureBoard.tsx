@@ -2,8 +2,8 @@ import { useState } from 'react'
 import type { FeatureId } from '../data/features'
 import { availability, importanceOf, visibleFeatures, type Changes } from '../lib/match'
 import type { Car, Importance, Preferences } from '../lib/types'
-import { FeatureInfo } from './FeatureInfo'
 import { ImportancePicker } from './ImportancePicker'
+import { FeatureInfo } from './Info'
 import { Mark } from './Mark'
 
 const COLUMNS: [Importance, string][] = [['important', 'Important'], ['good', 'Good to have'], ['not', 'Not important']]

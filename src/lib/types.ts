@@ -83,6 +83,22 @@ export interface CarSpecs {
   screen: PerVariant<number>
 }
 
+export interface CarDriving {
+  /** Engine speed at full power, such as "6000" or "5000-5500". null for electric cars and for the joint power of a hybrid. */
+  powerRpm: PerVariant<string>
+  torqueRpm: PerVariant<string>
+  /** Which wheels push the car. */
+  wheels: PerVariant<'front' | 'rear' | 'all'>
+  frontBrakes: PerVariant<'disc' | 'drum'>
+  rearBrakes: PerVariant<'disc' | 'drum'>
+  /** Metres. */
+  turning: PerVariant<number>
+  /** At the back wheels. */
+  suspension: PerVariant<'beam' | 'independent' | 'rigid' | 'multi'>
+  /** One mark per variant: y, n or ?. */
+  traction: string
+}
+
 export interface Preferences {
   importance: Partial<Record<FeatureId, Importance>>
   /** Features the person ticked. Empty means "show everything". */

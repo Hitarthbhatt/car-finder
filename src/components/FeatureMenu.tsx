@@ -2,8 +2,8 @@ import { useLayoutEffect, useRef } from 'react'
 import { FEATURES, type FeatureId } from '../data/features'
 import { availability, importanceOf } from '../lib/match'
 import type { Car, Importance, Preferences } from '../lib/types'
-import { FeatureInfo } from './FeatureInfo'
 import { ImportancePicker } from './ImportancePicker'
+import { FeatureInfo } from './Info'
 import { Mark } from './Mark'
 
 const GROUPS = [...new Set(FEATURES.map((f) => f.group))]

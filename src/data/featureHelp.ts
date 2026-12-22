@@ -1,6 +1,6 @@
 import type { FeatureId } from './features'
 
-export interface FeatureHelp {
+export interface Help {
   /** What it is, in everyday words. */
   what: string
   /** A moment when it helps, or what happens without it. */
@@ -8,7 +8,7 @@ export interface FeatureHelp {
 }
 
 /** Simple explanations for people who know nothing about cars. Shown by the "i" button. */
-export const FEATURE_HELP: Record<FeatureId, FeatureHelp> = {
+export const FEATURE_HELP: Record<FeatureId, Help> = {
   air: {
     what: 'Airbags are cushions hidden inside the car. In a crash they fill with air in a blink, so your head and chest hit something soft.',
     example: 'With 6 airbags, two protect the people in front, two protect the front seats from the side, and two long ones cover the side windows for front and back seats.',

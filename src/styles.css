@@ -187,9 +187,11 @@ h3[data-level='good'] rect:nth-child(3), h3[data-level='not'] rect:nth-child(n +
 
 /* Key facts */
 .facts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; }
-.facts div { display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px; border-radius: 14px; background: var(--panel); }
-.facts dt { font-size: 15px; }
+.facts > div { padding: 4px 4px 12px 14px; border-radius: 14px; background: var(--panel); }
+.facts dt { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 15px; line-height: 1.25; }
 .facts dd { margin: 2px 0 0; font-size: 20px; font-weight: 700; line-height: 1.25; }
+.facts dd small { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; color: var(--soft); }
+.facts-title { margin-top: 24px; font-size: 19px; }
 .facts [data-known='false'] dd { font-size: 16px; font-weight: 500; color: var(--soft); }
 
 /* Segments */

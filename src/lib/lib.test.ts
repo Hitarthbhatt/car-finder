@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { CARS } from '../data/cars'
 import { MORE_CARS } from '../data/moreCars'
 import { SAFETY } from '../data/safety'
+import { DRIVING } from '../data/driving'
+import { FACT_HELP } from '../data/factHelp'
 import { SPECS } from '../data/specs'
 import { FEATURE_HELP } from '../data/featureHelp'
 import { FEATURE_PHOTOS } from '../data/featurePhotos'
 import { FEATURES } from '../data/features'
-import { factsOf } from './facts'
+import { drivingOf, factsOf } from './facts'
 import { availability, bestVariant, changesBetween, importanceOf, levelOf, scoreOf, visibleFeatures } from './match'
 import { bhTax, priceOf, rupees, stateTax } from './pricing'
 import type { Preferences } from './types'
@@ -275,6 +277,40 @@ describe('spec page data', () => {
     expect(Object.keys(SPECS).sort()).toEqual(CARS.map((c) => c.id).sort())
     for (const c of CARS)
       for (const value of Object.values(SPECS[c.id]!)) if (Array.isArray(value)) expect(value.length, c.name).toBe(c.variants.length)
+  })
+  it('has driving facts for every variant of every car', () => {
+    expect(Object.keys(DRIVING).sort()).toEqual(CARS.map((c) => c.id).sort())
+    for (const c of CARS) {
+      const { traction, ...rest } = DRIVING[c.id]!
+      expect(traction, c.name).toMatch(new RegExp(`^[yn?]{${c.variants.length}}$`))
+      for (const value of Object.values(rest)) if (Array.isArray(value)) expect(value.length, c.name).toBe(c.variants.length)
+    }
+  })
+  it('has RPM that fits the power and torque', () => {
+    const at = <T,>(value: T | T[], i: number) => (Array.isArray(value) ? value[i] : value)
+    let checked = 0
+    for (const c of CARS)
+      c.variants.forEach((v, i) => {
+        const [rpm, hp, nm] = [at(DRIVING[c.id]!.powerRpm, i), at(SPECS[c.id]!.power, i), at(SPECS[c.id]!.torque, i)]
+        if (c.electric) expect(rpm, c.name).toBeNull()
+        if (typeof rpm !== 'string' || !hp || !nm) return
+        checked++
+        // Power is torque times engine speed, so the torque at full power can never be above the highest torque.
+        const needed = (Number(hp) * 7127) / Number(rpm.split('-')[0])
+        expect(needed, `${c.name} ${v.name}`).toBeLessThan(Number(nm) * 1.03)
+        expect(needed, `${c.name} ${v.name}`).toBeGreaterThan(Number(nm) * 0.6)
+      })
+    expect(checked).toBeGreaterThan(300)
+  })
+  it('shows RPM and driving facts, each with an explanation', () => {
+    const swift = factsOf(car('swift'), at('swift', 'ZXi'))
+    expect(swift[0]!.detail).toBe('at 5,700 rpm')
+    expect(factsOf(car('comet'), 0)[0]!.detail).toBeUndefined()
+    const drive = (id: string, i: number, name: string) => drivingOf(car(id), i).find((f) => f.name === name)?.value
+    expect(drive('jimny', 0, 'Wheel drive')).toBe('All four wheels')
+    expect(drive('comet', 0, 'Wheel drive')).toBe('Rear wheels')
+    expect(drive('altroz', 0, 'Traction control')).toBe('Yes')
+    for (const c of CARS) for (const f of [...factsOf(c, 0), ...drivingOf(c, 0)]) expect(FACT_HELP[f.help].what, f.name).toBeTruthy()
   })
   it('matches the Swift ZXi spec page', () => {
     expect(fact('swift', 'ZXi', 'Power')).toBe('81.58 hp')

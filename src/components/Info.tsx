@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { FEATURE_HELP } from '../data/featureHelp'
-import { FEATURE_PHOTOS } from '../data/featurePhotos'
+import { FEATURE_HELP, type Help } from '../data/featureHelp'
+import { FEATURE_PHOTOS, type FeaturePhoto } from '../data/featurePhotos'
 import type { FeatureId } from '../data/features'
 import { commonsImage, commonsPage } from '../lib/commons'
 
@@ -9,10 +9,9 @@ const HOVER_DELAY = 250
 /** Same width as in styles.css: small screens get a sheet at the bottom instead of a popup next to the button. */
 const SMALL_SCREEN = '(max-width: 620px)'
 
-function Photo({ id, name }: { id: FeatureId; name: string }) {
+function Photo({ photo, name }: { photo: FeaturePhoto; name: string }) {
   const [failed, setFailed] = useState(false)
-  const photo = FEATURE_PHOTOS[id]
-  if (!photo || failed) return null
+  if (failed) return null
   return (
     <figure>
       <img src={commonsImage(photo.file, 500)} alt={`${name}. ${photo.show}`} data-fit={photo.whole ? 'contain' : 'cover'} referrerPolicy="no-referrer" onError={() => setFailed(true)} />
@@ -44,7 +43,7 @@ function placeNextTo(box: HTMLElement, at: DOMRect) {
 }
 
 /** The "i" button. A mouse opens the popup by pointing at it; a click, tap or key press keeps it open. */
-export function FeatureInfo({ id, name }: { id: FeatureId; name: string }) {
+export function Info({ name, help, photo }: { name: string; help: Help; photo?: FeaturePhoto }) {
   const [open, setOpen] = useState<'peek' | 'kept' | null>(null)
   const button = useRef<HTMLButtonElement>(null)
   const popup = useRef<HTMLDivElement>(null)
@@ -97,7 +96,6 @@ export function FeatureInfo({ id, name }: { id: FeatureId; name: string }) {
     }
   }, [open])
 
-  const help = FEATURE_HELP[id]
   return (
     <>
       <button
@@ -124,11 +122,15 @@ export function FeatureInfo({ id, name }: { id: FeatureId; name: string }) {
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" /></svg>
             </button>
           </header>
-          <Photo id={id} name={name} />
+          {photo && <Photo photo={photo} name={name} />}
           <p>{help.what}</p>
           <p className="info-example"><b>Example:</b> {help.example}</p>
         </div>
       )}
     </>
   )
+}
+
+export function FeatureInfo({ id, name }: { id: FeatureId; name: string }) {
+  return <Info name={name} help={FEATURE_HELP[id]} photo={FEATURE_PHOTOS[id]} />
 }
