@@ -23,6 +23,7 @@ export function CarThumb({ car }: { car: Car }) {
   return (
     <span className="thumb">
       {photo && !failed && <img src={fileUrl(photo.file, 330)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} />}
+      {photo?.similar && <b className="similar">Similar car</b>}
     </span>
   )
 }
@@ -34,6 +35,7 @@ export function CarPhoto({ car }: { car: Car }) {
     <figure className="photo">
       <div className="photo-frame">
         {photo ? <LivePhoto key={photo.file} photo={photo} alt={`${car.brand} ${car.name}, ${photo.label}`} width={photo.width} /> : <p className="photo-message">No photo yet. Open the official page to see this car.</p>}
+        {photo?.similar && <b className="similar">Similar car</b>}
       </div>
       <div className="photo-actions">
         {car.photos.length > 1 && car.photos.map((p, i) => (

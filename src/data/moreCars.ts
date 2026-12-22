@@ -1,4 +1,4 @@
-import type { Car } from '../lib/types'
+import type { CarData } from '../lib/types'
 
 /**
  * Automatics up to 20 lakh ex-showroom: petrol, strong hybrid, CNG and electric. No diesel.
@@ -7,7 +7,7 @@ import type { Car } from '../lib/types'
  * '?' means the source does not say, or its table and its text disagree.
  * A fixed glass roof counts as no sunroof, because it does not open.
  */
-export const MORE_CARS: Car[] = [
+export const MORE_CARS: CarData[] = [
   {
     id: "aircross",
     brand: "Citroen",
@@ -137,7 +137,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "2023 now, first version",
     officialUrl: "https://www.citroen.in/",
-    photos: [],
+    photos: [
+      { label: "Front", file: "Citroen C3 CC21 front 20230524.jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the petrol C3. The electric one looks almost the same." },
+    ],
     variants: [
       { name: "Live", exShowroom: 12.09, engine: "29.2 kWh battery, 330 km claimed range" },
       { name: "Live (O)", exShowroom: 12.45, engine: "29.2 kWh battery, 330 km claimed range" },
@@ -255,7 +257,10 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "the current one is listed here",
     officialUrl: "https://www.hondacarindia.com/",
-    photos: [],
+    photos: [
+      { label: "Front", file: "2024 Honda Amaze ZX.png", by: "Ashwin's Garage", licence: "CC BY 3.0", width: 1280 },
+      { label: "Front, second photo", file: "4th International Auto Show, Bangalore (2025) 68.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
+    ],
     variants: [
       { name: "V", exShowroom: 8.7, engine: "1.2 petrol, CVT" },
       { name: "VX", exShowroom: 9.4, engine: "1.2 petrol, CVT" },
@@ -1248,7 +1253,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "the current one is listed here",
     officialUrl: "https://auto.mahindra.com/",
-    photos: [],
+    photos: [
+      { label: "Front", file: "Royal Meenakshi Mall, Bannerghatta Road, Bengaluru (2026) 17.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the XUV 3XO with an engine, not the electric one." },
+    ],
     variants: [
       { name: "AX5", exShowroom: 13.89, engine: "39.4 kWh battery, 351 km claimed range" },
       { name: "AX7 Luxury", exShowroom: 14.96, engine: "39.4 kWh battery, 351 km claimed range" },
@@ -1305,7 +1312,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "the current one is listed here",
     officialUrl: "https://auto.mahindra.com/",
-    photos: [],
+    photos: [
+      { label: "Front", file: "2023 Mahindra XUV700 AX7L front.jpg", by: "LuvsMG481", licence: "CC BY-SA 4.0", width: 1280, note: "This is the XUV700, the name this car had before the 2026 update. The current front looks different." },
+    ],
     variants: [
       { name: "AX3", exShowroom: 17.88, engine: "2.0 turbo petrol, AT" },
       { name: "AX5", exShowroom: 19.38, engine: "2.0 turbo petrol, AT" },
@@ -1423,7 +1432,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "the current one is listed here",
     officialUrl: "https://www.nexaexperience.com/",
-    photos: [],
+    photos: [
+      { label: "Front", file: "2022 Maruti Suzuki Baleno Alpha (India) front view.jpg", by: "Milind Kwatra", licence: "CC BY 3.0", width: 1280 },
+    ],
     variants: [
       { name: "Delta", exShowroom: 7.5, engine: "1.2 petrol, AMT" },
       { name: "Delta CNG", exShowroom: 8.42, engine: "1.2 petrol and CNG, AMT" },
@@ -1666,7 +1677,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "2022 now",
     officialUrl: "https://www.nexaexperience.com/",
-    photos: [],
+    photos: [
+      { label: "Front", file: "2022 Maruti Suzuki Grand Vitara Zeta Smart Hybrid (India) front view.jpg", by: "Siddharth Antre", licence: "CC BY 3.0", width: 1280 },
+    ],
     variants: [
       { name: "Petrol Delta", exShowroom: 13.5, engine: "1.5 petrol, AT" },
       { name: "Petrol Zeta", exShowroom: 15.2, engine: "1.5 petrol, AT" },
@@ -1792,7 +1805,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "2019 now, first version",
     officialUrl: "https://www.nexaexperience.com/",
-    photos: [],
+    photos: [
+      { label: "Front", file: "Maruti Suzuki XL6 (front).jpg", by: "Agratsa", licence: "CC BY-SA 4.0", width: 1280, note: "This photo is from 2020. The current car looks a little different." },
+    ],
     variants: [
       { name: "Zeta", exShowroom: 13.02, engine: "1.5 petrol, AT" },
       { name: "Alpha", exShowroom: 13.99, engine: "1.5 petrol, AT" },
@@ -2038,7 +2053,10 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "the current one is listed here",
     officialUrl: "https://www.mgmotor.co.in/",
-    photos: [],
+    photos: [
+      { label: "Front", file: "Wuling Starlight 560 005.jpg", by: "JustAnotherCarDesigner", licence: "CC0", width: 1280, note: "This is the same car, sold abroad as the Wuling Starlight 560." },
+      { label: "Back", file: "Wuling Starlight 560 002.jpg", by: "JustAnotherCarDesigner", licence: "CC0", width: 1280, note: "This is the same car, sold abroad as the Wuling Starlight 560." },
+    ],
     variants: [
       { name: "Excite 7 Seat", exShowroom: 19.5, engine: "69.2 kWh battery, 517 km claimed range" },
     ],
@@ -2095,7 +2113,10 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "2024 now, first version",
     officialUrl: "https://www.mgmotor.co.in/",
-    photos: [],
+    photos: [
+      { label: "Front", file: "2024 Wuling Cloud EV in Pristine White taken in Bandung, West Java 40173 01.jpg", by: "MoCars", licence: "CC0", width: 1280, note: "This is the same car, sold abroad as the Wuling Cloud EV." },
+      { label: "Back", file: "2024 Wuling Cloud EV in Pristine White taken in Bandung, West Java 40173 02.jpg", by: "MoCars", licence: "CC0", width: 1280, note: "This is the same car, sold abroad as the Wuling Cloud EV." },
+    ],
     variants: [
       { name: "Excite EV", exShowroom: 14.85, engine: "38 kWh battery, 332 km claimed range" },
       { name: "Exclusive EV", exShowroom: 16.15, engine: "38 kWh battery, 332 km claimed range" },
@@ -2284,7 +2305,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "the current one is listed here",
     officialUrl: "https://www.nissan.in/",
-    photos: [],
+    photos: [
+      { label: "Similar car", file: "Renault Duster TCe 160 Iconic (III) – f 29112026.jpg", by: "© M 93", licence: "CC BY-SA 3.0 de", width: 1280, note: "This is the Renault Duster, which the Tekton is based on. No free photo of the Tekton exists yet.", similar: true },
+    ],
     variants: [
       { name: "Acenta T280", exShowroom: 14.99, engine: "1.3 turbo petrol, DCT" },
       { name: "N Connecta T280", exShowroom: 16.49, engine: "1.3 turbo petrol, DCT" },
@@ -2662,7 +2685,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "2025 facelift now, 2020 original",
     officialUrl: "https://cars.tatamotors.com/",
-    photos: [],
+    photos: [
+      { label: "Front", file: "Tata Altroz front 20230617.jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the shape sold before the 2025 update." },
+    ],
     variants: [
       { name: "Pure", exShowroom: 7.72, engine: "1.2 petrol, AMT" },
       { name: "Pure S", exShowroom: 8.02, engine: "1.2 petrol, AMT" },
@@ -2857,7 +2882,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "2023 facelift now, 2019 original",
     officialUrl: "https://cars.tatamotors.com/",
-    photos: [],
+    photos: [
+      { label: "Front", file: "4th International Auto Show, Bangalore (2025) 110.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the electric Harrier. The petrol car has a different grille." },
+    ],
     variants: [
       { name: "Pure X", exShowroom: 17.9, engine: "1.5 turbo petrol, AT" },
       { name: "Pure X Dark", exShowroom: 18.35, engine: "1.5 turbo petrol, AT" },
@@ -2919,7 +2946,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "2023 now, 2020 original",
     officialUrl: "https://cars.tatamotors.com/",
-    photos: [],
+    photos: [
+      { label: "Front", file: "2020 Tata Nexon EV (India) front view.png", by: "DriveSpark", licence: "CC BY 3.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
+    ],
     variants: [
       { name: "Creative+ MR", exShowroom: 12.49, engine: "30 kWh battery, 275 km claimed range" },
       { name: "Creative 45", exShowroom: 14.34, engine: "45 kWh battery, 489 km claimed range" },
@@ -3111,7 +3140,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "2023 facelift now, 2021 before it, 1998 original",
     officialUrl: "https://cars.tatamotors.com/",
-    photos: [],
+    photos: [
+      { label: "Front", file: "4th International Auto Show, Bangalore (2025) 108.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
+    ],
     variants: [
       { name: "Pure X 7 seat", exShowroom: 18.35, engine: "1.5 turbo petrol, AT" },
       { name: "Pure X Dark 7 seat", exShowroom: 18.85, engine: "1.5 turbo petrol, AT" },
@@ -3170,7 +3201,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "the current one is listed here",
     officialUrl: "https://cars.tatamotors.com/",
-    photos: [],
+    photos: [
+      { label: "Front", file: "Tata Sierra (Yellow), Bengaluru (2026).jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the petrol Sierra. The electric one has a different front." },
+    ],
     variants: [
       { name: "Pure 63", exShowroom: 18.89, engine: "63 kWh battery, 535 km claimed range" },
     ],
@@ -3846,7 +3879,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "2026 now, first version",
     officialUrl: "https://www.nissan.in/",
-    photos: [],
+    photos: [
+      { label: "Similar car", file: "4th International Auto Show, Bangalore (2025) 26.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280, note: "This is the Renault Triber, which the Gravite is based on. No free photo of the Gravite exists yet.", similar: true },
+    ],
     variants: [
       { name: "N-Connecta", exShowroom: 7.95, engine: "1.0 petrol, AMT" },
       { name: "Tekna", exShowroom: 8.64, engine: "1.0 petrol, AMT" },
@@ -3904,7 +3939,8 @@ export const MORE_CARS: Car[] = [
     versions: "2025 update now, 2019 first",
     officialUrl: "https://www.renault.co.in/cars/renault-triber.html",
     photos: [
-      { label: "Older shape", file: "2021 Renault Triber RXZ (Indonesia) front view.jpg", by: "Andra Febrian", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the shape sold before the 2025 update. The current car looks different." },
+      { label: "Front", file: "4th International Auto Show, Bangalore (2025) 26.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
+      { label: "Back", file: "4th International Auto Show, Bangalore (2025) 32.jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
     ],
     variants: [
       { name: "Emotion", exShowroom: 8.53, engine: "1.0 petrol, AMT" },
@@ -4020,7 +4056,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "2026 now, 2023 first",
     officialUrl: "https://www.hyundai.com/in/en",
-    photos: [],
+    photos: [
+      { label: "Front", file: "2023 Hyundai Exter SX (O).png", by: "Connect2Sam", licence: "CC BY 3.0", width: 680, note: "This photo shows the 2023 shape. The 2026 update looks a little different." },
+    ],
     variants: [
       { name: "HX3", exShowroom: 6.99, engine: "1.2 petrol, AMT" },
       { name: "HX4+", exShowroom: 8.14, engine: "1.2 petrol, AMT" },
@@ -4143,7 +4181,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "2023 update now, 2020 first",
     officialUrl: "https://www.hyundai.com/in/en",
-    photos: [],
+    photos: [
+      { label: "Front", file: "2020 Hyundai Aura Front.png", by: "Auto Zuto", licence: "CC BY-SA 4.0", width: 1000, note: "This photo shows the shape sold before the 2023 update." },
+    ],
     variants: [
       { name: "SX+", exShowroom: 8.42, engine: "1.2 petrol, AMT" },
     ],
@@ -4199,7 +4239,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "2024 now, 2005 first in India",
     officialUrl: "https://www.marutisuzuki.com/",
-    photos: [],
+    photos: [
+      { label: "Front", file: "2025 Suzuki Swift hybrid in Flame Orange Metallic, front left, 06-06-2025.jpg", by: "Cutlass", licence: "CC0", width: 1280, note: "This is the same Swift, photographed in Ireland." },
+    ],
     variants: [
       { name: "VXi", exShowroom: 7.13, engine: "1.2 petrol, AMT" },
       { name: "VXi (O)", exShowroom: 7.39, engine: "1.2 petrol, AMT" },
@@ -4261,7 +4303,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "2024 now, 2008 first",
     officialUrl: "https://www.marutisuzuki.com/",
-    photos: [],
+    photos: [
+      { label: "Front", file: "Suzuki Dzire 2024 ZXI+.jpg", by: "Sant1207ug", licence: "CC BY-SA 4.0", width: 1280 },
+    ],
     variants: [
       { name: "VXi", exShowroom: 7.75, engine: "1.2 petrol, AMT" },
       { name: "VXi CNG", exShowroom: 8.63, engine: "1.2 petrol and CNG, AMT" },
@@ -4379,7 +4423,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "2026 now, 2016 first",
     officialUrl: "https://cars.tatamotors.com/",
-    photos: [],
+    photos: [
+      { label: "Front", file: "2022 Tata Tiago XZA+ front 20230512.jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
+    ],
     variants: [
       { name: "Pure Plus A", exShowroom: 7.11, engine: "1.2 petrol, AMT" },
       { name: "Pure CNG", exShowroom: 7.13, engine: "1.2 petrol and CNG, AMT" },
@@ -4441,7 +4487,9 @@ export const MORE_CARS: Car[] = [
     priceSource: "Autocar India, Dec 2026",
     versions: "2026 now, replaces the Tigor",
     officialUrl: "https://cars.tatamotors.com/",
-    photos: [],
+    photos: [
+      { label: "Similar car", file: "Tata tigor.jpg", by: "Microrao", licence: "CC BY-SA 4.0", width: 1280, note: "This is the Tigor, the car the Aeris replaced. No free photo of the Aeris exists yet.", similar: true },
+    ],
     variants: [
       { name: "Pure", exShowroom: 6.77, engine: "1.2 petrol, AMT" },
       { name: "Pure Plus", exShowroom: 7.37, engine: "1.2 petrol, AMT" },

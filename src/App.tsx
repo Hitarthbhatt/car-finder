@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { CarPhoto, CarThumb } from './components/CarPhoto'
 import { FeatureBoard } from './components/FeatureBoard'
 import { FeatureMenu } from './components/FeatureMenu'
+import { KeyFacts } from './components/KeyFacts'
 import { PricePanel } from './components/PricePanel'
+import { SafetyLine, SafetyRating } from './components/SafetyRating'
 import { CARS } from './data/cars'
 import type { FeatureId } from './data/features'
 import { bestVariant, fitOf, onRoad, scoreOf } from './lib/match'
@@ -98,6 +100,7 @@ export function App() {
                 It has {score.has} of the {score.of} {prefs.ticked.length ? 'features you ticked' : 'important features'}.
                 {score.unknown > 0 && ` ${score.unknown} more not confirmed.`}
               </p>
+              <SafetyRating car={car} variant={variant} />
             </div>
           </section>
 
@@ -122,6 +125,7 @@ export function App() {
         </main>
       </div>
 
+      <KeyFacts car={car} variant={variant} />
       <FeatureBoard car={car} variant={variant} prefs={prefs} setImportance={setImportance} />
 
       <section className="block" aria-labelledby="segments-title">
@@ -138,6 +142,7 @@ export function App() {
                     <span className="card-title"><strong>{c.car.name}</strong><b>{c.score.has}/{c.score.of}</b></span>
                     <span>{c.car.variants[c.variant]!.name}</span>
                     <span>{c.fit === 'over' ? `${rupees(c.price - prefs.budget)} over budget` : `${rupees(c.price)} on-road`}</span>
+                    <SafetyLine car={c.car} />
                   </button>
                 ))}
               </div>

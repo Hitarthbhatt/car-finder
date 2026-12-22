@@ -1,4 +1,5 @@
-import type { Car } from '../lib/types'
+import { withSpecs } from '../lib/facts'
+import type { Car, CarData } from '../lib/types'
 import { MORE_CARS } from './moreCars'
 
 /**
@@ -8,7 +9,7 @@ import { MORE_CARS } from './moreCars'
  *   y = has it, n = does not have it, ? = the source does not say.
  * To add a car, copy a block and fill every feature. `npm test` finds gaps.
  */
-export const CARS: Car[] = [
+const LIST: CarData[] = [
   {
     id: "sierra",
     brand: "Tata",
@@ -16,11 +17,10 @@ export const CARS: Car[] = [
     segment: "midsize",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    versions: "2025 now, 1991 original",
+    versions: "2025 now",
     officialUrl: "https://cars.tatamotors.com/sierra/ice.html",
     photos: [
       { label: "Front", file: "Tata Sierra (Yellow), Bengaluru (2026).jpg", by: "Gpkp", licence: "CC BY-SA 4.0", width: 1280 },
-      { label: "1991 original", file: "Tata sierra NA 1991.jpg", by: "Raisahabone", licence: "CC BY-SA 4.0", width: 1280, note: "This is the original 1991 Sierra, sold used only." },
     ],
     variants: [
       { name: "Pure", exShowroom: 14.49, engine: "1.5 petrol, DCT" },
@@ -563,3 +563,5 @@ export const CARS: Car[] = [
   },
   ...MORE_CARS,
 ]
+
+export const CARS: Car[] = LIST.map(withSpecs)

@@ -20,6 +20,8 @@ export interface Photo {
   licence: string
   width: number
   note?: string
+  /** A related car, shown because no free photo of this one exists. */
+  similar?: boolean
 }
 
 export interface Variant {
@@ -42,6 +44,31 @@ export interface Car {
   photos: Photo[]
   variants: Variant[]
   features: Record<FeatureId, string>
+}
+
+/** Features kept in data/specs.ts, apart from the car lists. */
+export type SpecFeatureId = 'hill' | 'descent' | 'psen' | 'farm' | 'hseat'
+/** A car as typed in the car lists, before the spec page data is joined. */
+export type CarData = Omit<Car, 'features'> & { features: Record<Exclude<FeatureId, SpecFeatureId>, string> }
+
+/** One value for the whole car, or one per variant. */
+export type PerVariant<T> = T | null | (T | null)[]
+
+export interface CarSpecs {
+  marks: Record<SpecFeatureId, string>
+  power: PerVariant<number>
+  torque: PerVariant<number>
+  claimed: PerVariant<number>
+  city: PerVariant<number>
+  highway: PerVariant<number>
+  boot: PerVariant<number>
+  clearance: PerVariant<number>
+  length: PerVariant<number>
+  width: PerVariant<number>
+  wheelbase: PerVariant<number>
+  tyre: PerVariant<string>
+  /** 0 means no touchscreen. */
+  screen: PerVariant<number>
 }
 
 export interface Preferences {

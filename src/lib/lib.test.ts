@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { CARS } from '../data/cars'
 import { MORE_CARS } from '../data/moreCars'
+import { SAFETY } from '../data/safety'
+import { SPECS } from '../data/specs'
 import { FEATURES } from '../data/features'
+import { factsOf } from './facts'
 import { availability, bestVariant, fitOf, scoreOf, visibleFeatures } from './match'
 import { bhTax, priceOf, rupees, stateTax } from './pricing'
 import type { Preferences } from './types'
@@ -61,8 +64,33 @@ describe('car list', () => {
     for (const c of CARS) for (const v of c.variants) expect(v.exShowroom, `${c.name} ${v.name}`).toBeGreaterThan(6.5)
     for (const c of MORE_CARS) expect(c.variants.map((v) => v.exShowroom), c.name).toEqual(c.variants.map((v) => v.exShowroom).sort((a, b) => a - b))
   })
+  it('has a photo with a credit for every car, and explains photos of similar cars', () => {
+    for (const c of CARS) {
+      expect(c.photos.length, c.name).toBeGreaterThan(0)
+      for (const p of c.photos) {
+        expect(p.by && p.licence, `${c.name} ${p.file}`).toBeTruthy()
+        if (p.similar) expect(p.note, c.name).toBeTruthy()
+      }
+    }
+  })
   it('has no diesel', () => {
     for (const c of CARS) for (const v of c.variants) expect(`${v.name} ${v.engine}`).not.toMatch(/diesel/i)
+  })
+})
+
+describe('safety ratings', () => {
+  it('belong to a listed car and stay between 0 and 5 stars', () => {
+    for (const [id, s] of Object.entries(SAFETY)) {
+      expect(car(id), id).toBeDefined()
+      for (const stars of [s!.adult, s!.child]) expect([0, 1, 2, 3, 4, 5], id).toContain(stars)
+    }
+  })
+  it('match the published results', () => {
+    expect(SAFETY.baleno).toMatchObject({ adult: 4, child: 3 })
+    expect(SAFETY.amaze).toMatchObject({ adult: 5, child: 4 })
+    expect(SAFETY['scorpio-n']).toMatchObject({ adult: 5, child: 3 })
+    // The 2022 Swift test was of the previous car, so the current one counts as not tested.
+    expect(SAFETY.swift).toBeUndefined()
   })
 })
 
@@ -124,14 +152,14 @@ describe('pricing', () => {
 describe('matching', () => {
   const s = car('sierra')
   it('scores important features by default', () => expect(scoreOf(s, 0, prefs())).toEqual({ has: 10, of: 14, unknown: 2 }))
-  it('shows all 40 features until something is ticked', () => {
-    expect(visibleFeatures(prefs())).toHaveLength(40)
+  it('shows all 45 features until something is ticked', () => {
+    expect(visibleFeatures(prefs())).toHaveLength(45)
     expect(visibleFeatures(prefs({ ticked: ['sun', 'cam'] })).map((f) => f.id)).toEqual(['cam', 'sun'])
   })
   it('scores only ticked features, whatever their importance', () => expect(scoreOf(s, 0, prefs({ ticked: ['sun', 'cam'] }))).toEqual({ has: 1, of: 2, unknown: 0 }))
   it('never divides by zero when nothing is important', () => {
     const importance = Object.fromEntries(FEATURES.map((f) => [f.id, 'not' as const]))
-    expect(scoreOf(s, 0, prefs({ importance })).of).toBe(40)
+    expect(scoreOf(s, 0, prefs({ importance })).of).toBe(45)
   })
   it('does not count unconfirmed features as available', () => {
     const only = prefs({ ticked: FEATURES.filter((f) => s.features[f.id][0] === '?').map((f) => f.id) })
@@ -163,5 +191,37 @@ describe('saved choices', () => {
     expect(readPreferences('not json')).toEqual(DEFAULTS)
     expect(readPreferences('null')).toEqual(DEFAULTS)
     expect(readPreferences('{"ticked":["cam","gone"],"importance":{"gone":"not","cam":"good","sun":"x"},"budget":999,"state":"Goa"}')).toEqual({ ...DEFAULTS, ticked: ['cam'], importance: { cam: 'good' } })
+  })
+})
+
+describe('spec page data', () => {
+  const fact = (id: string, variant: string, name: string) => factsOf(car(id), at(id, variant)).find((f) => f.name === name)?.value
+  it('has one entry per variant for every car, and no spare cars', () => {
+    expect(Object.keys(SPECS).sort()).toEqual(CARS.map((c) => c.id).sort())
+    for (const c of CARS)
+      for (const value of Object.values(SPECS[c.id]!)) if (Array.isArray(value)) expect(value.length, c.name).toBe(c.variants.length)
+  })
+  it('matches the Swift ZXi spec page', () => {
+    expect(fact('swift', 'ZXi', 'Power')).toBe('81.58 hp')
+    expect(fact('swift', 'ZXi', 'Mileage, company claim')).toBe('25.75 km/l')
+    expect(fact('swift', 'ZXi', 'Mileage, tested in city')).toBe('12.7 km/l')
+    expect(fact('swift', 'ZXi', 'Boot space')).toBe('265 litres')
+    expect(fact('swift', 'ZXi', 'Tyre size')).toBe('185/65 R15')
+    expect(has('swift', 'ZXi', 'hill')).toBe('yes')
+    expect(has('swift', 'ZXi', 'farm')).toBe('no')
+    expect(has('swift', 'VXi', 'hseat')).toBe('no')
+  })
+  it('shows range for electric cars and km/kg for CNG', () => {
+    expect(fact('comet', 'Excite', 'Range, company claim')).toBe('230 km')
+    expect(fact('swift', 'ZXi CNG', 'Mileage, company claim')).toBe('35.34 km/kg')
+  })
+  it('has sizes that make sense', () => {
+    for (const c of CARS) {
+      const s = SPECS[c.id]!
+      const flat = (v: unknown) => [v].flat().filter((x): x is number => typeof x === 'number')
+      for (const l of flat(s.length)) for (const w of flat(s.wheelbase)) expect(l - w, c.name).toBeGreaterThan(900)
+      if (c.segment === 'compact') for (const l of flat(s.length)) expect(l, c.name).toBeLessThan(4000)
+      for (const a of flat(s.clearance)) expect(a, c.name).toBeLessThan(250)
+    }
   })
 })
