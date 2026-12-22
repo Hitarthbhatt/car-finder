@@ -37,5 +37,5 @@ npm run build
 - Photos load live from Wikimedia Commons, so they need internet. Keep the photographer credit under each photo.
 - Car makers block their websites from being shown inside another page, so the app links to them instead.
 - Your choices are saved only in your own browser, so each phone or laptop keeps its own.
-- Every push to `main` runs the tests and updates the live site.
+- Every push to `main` updates the live site. Tests do not run on GitHub, so run `npm test` before you push.
 - This project is not linked to any car company. Check the price and features with a dealer before you buy.
