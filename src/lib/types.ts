@@ -12,17 +12,30 @@ export interface Feature {
   why: string
 }
 
-export interface Photo {
+interface PhotoBase {
   label: string
-  /** File name on Wikimedia Commons. The photo loads from there; no copy is kept in this project. */
-  file: string
   by: string
-  licence: string
-  width: number
   note?: string
-  /** A related car, shown because no free photo of this one exists. */
+  /** Show the whole picture, when filling the frame would cut off the car. */
+  whole?: boolean
+  /** A related car, shown because no photo of this one exists. */
   similar?: boolean
 }
+
+/** A free photo. It loads from Wikimedia Commons; no copy is kept in this project. */
+export interface FreePhoto extends PhotoBase {
+  /** File name on Wikimedia Commons. */
+  file: string
+  licence: string
+  width: number
+}
+
+/** The car company's own picture, loaded live from its website. It belongs to the company and may be moved or removed. */
+export interface CompanyPhoto extends PhotoBase {
+  url: string
+}
+
+export type Photo = FreePhoto | CompanyPhoto
 
 export interface Variant {
   name: string

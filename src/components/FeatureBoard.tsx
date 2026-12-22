@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { FeatureId } from '../data/features'
 import { availability, importanceOf, visibleFeatures, type Changes } from '../lib/match'
 import type { Car, Importance, Preferences } from '../lib/types'
+import { FeatureInfo } from './FeatureInfo'
 import { ImportancePicker } from './ImportancePicker'
 import { Mark } from './Mark'
 
@@ -50,11 +51,12 @@ export function FeatureBoard({ car, variant, prefs, changes, setImportance }: Pr
               <ul className="features">
                 {items.map((f) => (
                   <li key={f.id} data-has={f.has} data-change={changeOf(f.id)} data-open={open === f.id}>
-                    <button type="button" aria-expanded={open === f.id} onClick={() => setOpen(open === f.id ? null : f.id)}>
+                    <button type="button" className="feature-row" aria-expanded={open === f.id} onClick={() => setOpen(open === f.id ? null : f.id)}>
                       <Mark value={f.has} />
                       {f.name}
                       {changeOf(f.id) && <b className="change-tag">{changeOf(f.id)}</b>}
                     </button>
+                    <FeatureInfo id={f.id} name={f.name} />
                     {open === f.id && (
                       <div className="feature-detail">
                         <p>{f.why}</p>

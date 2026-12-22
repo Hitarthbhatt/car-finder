@@ -300,7 +300,10 @@ const LIST: CarData[] = [
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.hondacarindia.com/honda-elevate",
-    photos: [],
+    photos: [
+      { label: "Front", url: "https://www.hondacarindia.com/_next/image?url=https%3A%2F%2Fwww.hondacarindia.com%2Fweb-data%2Fmodels%2F2026%2FNewElevate%2Fexterior%2Fradiant_red_metallic%2FElevate_360_D_36_Radiant_Red_Metallic_v2_00.png&w=1080&q=75", by: "Honda" },
+      { label: "Back", url: "https://www.hondacarindia.com/_next/image?url=https%3A%2F%2Fwww.hondacarindia.com%2Fweb-data%2Fmodels%2F2026%2FNewElevate%2Fexterior%2Fradiant_red_metallic%2FElevate_360_D_36_Radiant_Red_Metallic_v2_18.png&w=1080&q=75", by: "Honda" },
+    ],
     variants: [
       { name: "V", exShowroom: 13.87, engine: "1.5 petrol, CVT" },
       { name: "VX", exShowroom: 15.47, engine: "1.5 petrol, CVT" },
@@ -423,8 +426,11 @@ const LIST: CarData[] = [
     segment: "compact",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    officialUrl: "https://www.marutisuzuki.com/brezza",
-    photos: [],
+    officialUrl: "https://www.marutisuzuki.com/arena/brezza",
+    photos: [
+      { label: "Front", url: "https://www.marutisuzuki.com/adobe/assets/urn:aaid:aem:137832fc-eac8-40bf-88f3-951aab6cfa1d/as/desk-bre-thumbnail.png?width=1200", by: "Maruti Suzuki" },
+      { label: "Back", url: "https://www.marutisuzuki.com/adobe/assets/urn:aaid:aem:641e14f2-ec8a-483d-a1fd-98aea00c9abc/as/bt-Rear---Turbo-Black-Desktop-1.png?width=1200", by: "Maruti Suzuki" },
+    ],
     variants: [
       { name: "VXi", exShowroom: 10.61, engine: "1.5 petrol, AT" },
       { name: "ZXi", exShowroom: 11.9, engine: "1.5 petrol, AT" },

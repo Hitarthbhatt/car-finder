@@ -371,8 +371,11 @@ export const MORE_CARS: CarData[] = [
     segment: "family",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    officialUrl: "https://www.hyundai.com/in/en",
-    photos: [],
+    officialUrl: "https://www.hyundai.com/in/en/find-a-car/alcazar/highlights",
+    photos: [
+      { label: "Front", url: "https://www.hyundai.com/content/dam/hyundai/in/en/data/find-a-car/Alcazar/Gallery/alcazargallerybig1.jpg", by: "Hyundai" },
+      { label: "Back", url: "https://www.hyundai.com/content/dam/hyundai/in/en/data/find-a-car/Alcazar/Gallery/alcazargallerybig2.jpg", by: "Hyundai" },
+    ],
     variants: [
       { name: "Prestige DCT 7 seat", exShowroom: 18.08, engine: "1.5 turbo petrol, DCT" },
     ],
@@ -1285,8 +1288,10 @@ export const MORE_CARS: CarData[] = [
     segment: "large",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    officialUrl: "https://auto.mahindra.com/",
-    photos: [],
+    officialUrl: "https://auto.mahindra.com/suv/xuv-7xo.html",
+    photos: [
+      { label: "Front", url: "https://auto.mahindra.com/dw/image/v2/BKRC_PRD/on/demandware.static/-/Sites-mahindra-product-catalog/default/dw536c3d34/images/X7XO/hires/AX7L_1366x443_RubyVelvet.png", by: "Mahindra" },
+    ],
     variants: [
       { name: "AX3", exShowroom: 17.88, engine: "2.0 turbo petrol, AT" },
       { name: "AX5", exShowroom: 19.38, engine: "2.0 turbo petrol, AT" },
@@ -1768,8 +1773,10 @@ export const MORE_CARS: CarData[] = [
     segment: "family",
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
-    officialUrl: "https://www.nexaexperience.com/",
-    photos: [],
+    officialUrl: "https://www.nexaexperience.com/xl6",
+    photos: [
+      { label: "Front", url: "https://www.nexaexperience.com/adobe/assets/urn:aaid:aem:918d528f-4d3f-4612-a6f5-ab893889d689/as/XL6-FrontTilted-335x185.png?width=1200", by: "Maruti Suzuki" },
+    ],
     variants: [
       { name: "Zeta", exShowroom: 13.02, engine: "1.5 petrol, AT" },
       { name: "Alpha", exShowroom: 13.99, engine: "1.5 petrol, AT" },
@@ -1949,7 +1956,10 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.mgmotor.co.in/vehicles/mghector",
-    photos: [],
+    photos: [
+      { label: "Front", url: "https://mgmotor.scene7.com/is/image/mgmotor/mgi-hector-thm-img-0001?wid=1200", by: "MG" },
+      { label: "Back", url: "https://mgmotor.scene7.com/is/image/mgmotor/mgi-hector-ext-0004?wid=1200", by: "MG" },
+    ],
     variants: [
       { name: "Petrol Smart Pro", exShowroom: 17.15, engine: "1.5 turbo petrol, CVT" },
       { name: "Petrol Sharp Pro", exShowroom: 18.75, engine: "1.5 turbo petrol, CVT" },
@@ -2441,7 +2451,9 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.skoda-auto.co.in/models/kushaq/kushaq",
-    photos: [],
+    photos: [
+      { label: "Front", url: "https://cdn.skoda-auto.com/images/external/cdfd74ed29ab527a74dbdc55ec4c23cc/DerivativeIntroductionModule/5a951b0ab6cac56743ff19c8aecb9702faaebc947a527a3cae471ee797a70899/Default_bp1440_1.webp", by: "Skoda", whole: true },
+    ],
     variants: [
       { name: "Classic+ 1.0 TSI AT", exShowroom: 13.04, engine: "1.0 turbo petrol, AT" },
       { name: "Signature 1.0 TSI AT", exShowroom: 15.69, engine: "1.0 turbo petrol, AT" },
@@ -2627,8 +2639,11 @@ export const MORE_CARS: CarData[] = [
     segment: "hatchback",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    officialUrl: "https://cars.tatamotors.com/",
-    photos: [],
+    officialUrl: "https://tata.cars/altroz/ice.html",
+    photos: [
+      { label: "Front", url: "https://s7ap1.scene7.com/is/image/tatamotors/EmberGlow-0-2?wid=1200&fmt=webp-alpha", by: "Tata Motors" },
+      { label: "Back", url: "https://s7ap1.scene7.com/is/image/tatamotors/EmberGlow-18?wid=1200&fmt=webp-alpha", by: "Tata Motors" },
+    ],
     variants: [
       { name: "Pure", exShowroom: 7.72, engine: "1.2 petrol, AMT" },
       { name: "Pure S", exShowroom: 8.02, engine: "1.2 petrol, AMT" },
@@ -3191,8 +3206,11 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    officialUrl: "https://cars.tatamotors.com/",
-    photos: [],
+    officialUrl: "https://ev.tata.cars/tiago/ev.html",
+    photos: [
+      { label: "Front", url: "https://s7ap1.scene7.com/is/image/tatapassenger/DehradunDew-0?wid=1200&fmt=webp-alpha", by: "Tata Motors" },
+      { label: "Back", url: "https://s7ap1.scene7.com/is/image/tatapassenger/DehradunDew-18?wid=1200&fmt=webp-alpha", by: "Tata Motors" },
+    ],
     variants: [
       { name: "Smart 19", exShowroom: 6.99, engine: "19.2 kWh battery, 226 km claimed range" },
       { name: "Pure Plus 19", exShowroom: 8.64, engine: "19.2 kWh battery, 226 km claimed range" },
@@ -3250,8 +3268,11 @@ export const MORE_CARS: CarData[] = [
     electric: true,
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
-    officialUrl: "https://cars.tatamotors.com/",
-    photos: [],
+    officialUrl: "https://ev.tata.cars/tigor/ev.html",
+    photos: [
+      { label: "Front", url: "https://s7ap1.scene7.com/is/image/tatapassenger/MagneticRed-0?wid=1200&fmt=webp-alpha", by: "Tata Motors" },
+      { label: "Back", url: "https://s7ap1.scene7.com/is/image/tatapassenger/MagneticRed-18?wid=1200&fmt=webp-alpha", by: "Tata Motors" },
+    ],
     variants: [
       { name: "XE", exShowroom: 12.49, engine: "26 kWh battery, 315 km claimed range" },
       { name: "XT", exShowroom: 12.99, engine: "26 kWh battery, 315 km claimed range" },
@@ -3970,8 +3991,11 @@ export const MORE_CARS: CarData[] = [
     segment: "compact",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    officialUrl: "https://www.hyundai.com/in/en",
-    photos: [],
+    officialUrl: "https://www.hyundai.com/in/en/find-a-car/exter/highlights",
+    photos: [
+      { label: "Front", url: "https://www.hyundai.com/content/dam/hyundai/in/en/data/find-a-car/Exter/booking-open/exterior-banner.jpg", by: "Hyundai" },
+      { label: "Another angle", url: "https://www.hyundai.com/content/dam/hyundai/in/en/data/find-a-car/Exter/booking-open/ranger-khaki.png", by: "Hyundai" },
+    ],
     variants: [
       { name: "HX3", exShowroom: 6.99, engine: "1.2 petrol, AMT" },
       { name: "HX4+", exShowroom: 8.14, engine: "1.2 petrol, AMT" },
@@ -4092,8 +4116,11 @@ export const MORE_CARS: CarData[] = [
     segment: "sedan",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    officialUrl: "https://www.hyundai.com/in/en",
-    photos: [],
+    officialUrl: "https://www.hyundai.com/in/en/find-a-car/aura/highlights",
+    photos: [
+      { label: "Front", url: "https://www.hyundai.com/content/dam/hyundai/in/en/data/find-a-car/Aura/gallery/pc/auragallerypc_1.jpg", by: "Hyundai" },
+      { label: "Back", url: "https://www.hyundai.com/content/dam/hyundai/in/en/data/find-a-car/Aura/gallery/pc/auragallerypc_2.jpg", by: "Hyundai" },
+    ],
     variants: [
       { name: "SX+", exShowroom: 8.42, engine: "1.2 petrol, AMT" },
     ],
@@ -4328,8 +4355,11 @@ export const MORE_CARS: CarData[] = [
     segment: "hatchback",
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
-    officialUrl: "https://cars.tatamotors.com/",
-    photos: [],
+    officialUrl: "https://tata.cars/tiago/ice.html",
+    photos: [
+      { label: "Front", url: "https://s7ap1.scene7.com/is/image/tatamotors/PangongPulse-0?wid=1200&fmt=webp-alpha", by: "Tata Motors" },
+      { label: "Back", url: "https://s7ap1.scene7.com/is/image/tatamotors/PangongPulse-18?wid=1200&fmt=webp-alpha", by: "Tata Motors" },
+    ],
     variants: [
       { name: "Pure Plus A", exShowroom: 7.11, engine: "1.2 petrol, AMT" },
       { name: "Pure CNG", exShowroom: 7.13, engine: "1.2 petrol and CNG, AMT" },

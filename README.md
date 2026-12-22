@@ -20,6 +20,7 @@ npm run build
 | --- | --- |
 | Cars, variants, prices, features | `src/data/cars.ts`, `src/data/moreCars.ts` |
 | Feature names and starting importance | `src/data/features.ts` |
+| Simple explanations behind the "i" buttons, and their example photos | `src/data/featureHelp.ts`, `src/data/featurePhotos.ts` |
 | Key facts (power, mileage, size, tyres, screen) and 6 more features | `src/data/specs.ts` |
 | Crash test stars, adult and child | `src/data/safety.ts` |
 | State tax, BH tax, insurance estimate | `src/lib/pricing.ts` |
@@ -33,9 +34,11 @@ npm run build
 - Insurance (4.2%) and other fees (₹15,000) are estimates.
 - A grey dash means the source did not say if the car has the feature. It does not count in the score.
 - Safety stars come from Bharat NCAP, or Global NCAP when Bharat NCAP has not tested the car. "Not crash tested" means no published result for the current car.
-- A "Similar car" tag means no free photo of that car exists yet, so a related car is shown.
-- Photos must show the current shape of a car. A car with no such free photo says "No photo yet" and links to the company's website.
-- Photos load live from Wikimedia Commons, so they need internet. Keep the photographer credit under each photo.
+- A "Similar car" tag means no photo of that car was found yet, so a related car is shown.
+- Photos must show the current shape of a car. A car with no such photo says "No photo yet" and links to the company's website.
+- Photos load live from other websites, so they need internet. No copies are kept here.
+- Most photos are free ones from Wikimedia Commons. Keep the photographer credit under each photo.
+- 13 cars have no free photo of the current shape, so they show the car company's own picture, loaded from its website. Those pictures belong to the companies. If a company asks, delete that car's `url` photos from the car file. A picture can also stop loading if the company moves it.
 - Car makers block their websites from being shown inside another page, so the app links to them instead.
 - Your choices are saved only in your own browser, so each phone or laptop keeps its own.
 - Every push to `main` updates the live site. Tests do not run on GitHub, so run `npm test` before you push.

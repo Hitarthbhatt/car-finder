@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { FEATURES, type FeatureId } from '../data/features'
 import { availability, importanceOf } from '../lib/match'
 import type { Car, Importance, Preferences } from '../lib/types'
+import { FeatureInfo } from './FeatureInfo'
 import { ImportancePicker } from './ImportancePicker'
 import { Mark } from './Mark'
 
@@ -50,6 +51,7 @@ export function FeatureMenu({ car, variant, prefs, update, setImportance, onClos
                     <span>{f.name}</span>
                     <Mark value={availability(car, variant, f.id)} />
                   </label>
+                  <FeatureInfo id={f.id} name={f.name} />
                   <ImportancePicker name={f.name} value={importanceOf(f, prefs)} onChange={(v) => setImportance(f.id, v)} />
                 </div>
               ))}

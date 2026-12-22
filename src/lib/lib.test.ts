@@ -3,6 +3,8 @@ import { CARS } from '../data/cars'
 import { MORE_CARS } from '../data/moreCars'
 import { SAFETY } from '../data/safety'
 import { SPECS } from '../data/specs'
+import { FEATURE_HELP } from '../data/featureHelp'
+import { FEATURE_PHOTOS } from '../data/featurePhotos'
 import { FEATURES } from '../data/features'
 import { factsOf } from './facts'
 import { availability, bestVariant, changesBetween, importanceOf, levelOf, scoreOf, visibleFeatures } from './match'
@@ -67,15 +69,32 @@ describe('car list', () => {
   it('credits every photo, never shows an old shape, and explains photos of similar cars', () => {
     for (const c of CARS) {
       for (const p of c.photos) {
-        expect(p.by && p.licence, `${c.name} ${p.file}`).toBeTruthy()
+        expect(p.by, c.name).toBeTruthy()
+        if ('file' in p) expect(p.licence, `${c.name} ${p.file}`).toBeTruthy()
+        else expect(p.url, c.name).toMatch(/^https:/)
         if (p.similar) expect(p.note, c.name).toBeTruthy()
         expect(p.note ?? '', c.name).not.toMatch(/older|before the|had before/)
         expect(p.label, c.name).toMatch(/^(Front|Back|Side|Another angle|Front, second photo|Similar car)$/)
       }
     }
   })
+  it('has a photo of every car', () => {
+    expect(CARS.filter((c) => !c.photos.length).map((c) => c.name)).toEqual([])
+  })
   it('has no diesel', () => {
     for (const c of CARS) for (const v of c.variants) expect(`${v.name} ${v.engine}`).not.toMatch(/diesel/i)
+  })
+})
+
+describe('feature explanations', () => {
+  it.each(FEATURES.map((f) => [f.name, f] as const))('%s is explained in short, simple text', (_, f) => {
+    const { what, example } = FEATURE_HELP[f.id]
+    expect(what.length).toBeGreaterThan(30)
+    expect(example.length).toBeGreaterThan(30)
+    for (const sentence of `${what} ${example}`.split(/[.?!] /)) expect(sentence.split(' ').length, sentence).toBeLessThanOrEqual(31)
+  })
+  it('credit every example photo', () => {
+    for (const p of Object.values(FEATURE_PHOTOS)) expect(p.by && p.licence && p.show, p.file).toBeTruthy()
   })
 })
 
