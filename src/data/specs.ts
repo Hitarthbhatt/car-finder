@@ -1,13 +1,14 @@
 import type { CarSpecs } from '../lib/types'
 
 /**
- * Key facts and five extra features for every variant, in the same order as `variants` in the car lists.
+ * Key facts and six extra features for every variant, in the same order as `variants` in the car lists.
  * Read from Autocar India's spec page for each variant on 22 Dec 2026. City and highway figures are Autocar's own tests.
+ * Leather seats: Autocar India, with gaps filled and conflicts settled from CarWale and CarDekho.
  * One value means every variant is the same. null means the page did not give it, or gave a value that cannot be right.
  */
 export const SPECS: Record<string, CarSpecs> = {
   "sierra": {
-    marks: { hill: "yyyyyyyyyyyyyyyyy", descent: "yyyyyyyyyyyyyyyyy", psen: "yyyyyyyyyyyyyyyyy", farm: "yyyyyyyyyyyyyyyyy", hseat: "yyyyyyyyyyyyyyyyy" },
+    marks: { hill: "yyyyyyyyyyyyyyyyy", descent: "yyyyyyyyyyyyyyyyy", psen: "yyyyyyyyyyyyyyyyy", farm: "yyyyyyyyyyyyyyyyy", hseat: "yyyyyyyyyyyyyyyyy", leather: "nnnnnnnnnnnnnyyyy" },
     power: [106, 106, 106, 106, 106, 106, 106, 106, 160, 106, 106, 160, 160, 160, 160, 160, 160],
     torque: [145, 145, 145, 145, 145, 145, 145, 145, 255, 145, 145, 255, 255, 255, 255, 255, 255],
     claimed: [16.9, 16.9, 16.9, 16.9, 16.9, 16.9, 16.9, 16.9, 15.3, 16.9, 16.9, 15.3, 15.3, 15.3, 15.3, 15.3, 15.3],
@@ -22,7 +23,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [10.25, 10.25, 10.25, 10.25, 10.25, 10.25, 10.25, 12.3, 12.3, 12.3, 12.3, 12.3, 12.3, 12.3, 12.3, 12.3, 12.3],
   },
   "seltos": {
-    marks: { hill: "yyyyyyyyyyyyyyyy", descent: "yyyyyyyyyyyyyyyy", psen: "yyyyyyyyyyyyyyyy", farm: "yyyyyyyyyyyyyyyy", hseat: "yyyyyyyyyyyyyyyy" },
+    marks: { hill: "yyyyyyyyyyyyyyyy", descent: "yyyyyyyyyyyyyyyy", psen: "yyyyyyyyyyyyyyyy", farm: "yyyyyyyyyyyyyyyy", hseat: "yyyyyyyyyyyyyyyy", leather: "yyyyyyyyyyyyyyyy" },
     power: [115, 115, 115, 160, 115, 160, 115, 115, 160, 160, 115, 115, 160, 160, 160, 160],
     torque: [144, 144, 144, 253, 144, 253, 144, 144, 253, 253, 144, 144, 253, 253, 253, 253],
     claimed: [16.5, 16.5, 16.5, 17.5, 16.5, 17.5, 16.5, 16.5, 17.5, 17.5, 16.5, 16.5, 17.5, 17.5, 17.5, 17.5],
@@ -37,7 +38,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [10.25, 10.25, 10.25, 10.25, 12.3, 12.3, 12.3, 12.3, 12.3, 12.3, 12.3, 12.3, 12.3, 12.3, 12.3, 12.3],
   },
   "creta": {
-    marks: { hill: "yyyyyyy", descent: "nnnnnnn", psen: "yyyyyyy", farm: "yyyyyyy", hseat: "yyyyyyy" },
+    marks: { hill: "yyyyyyy", descent: "nnnnnnn", psen: "yyyyyyy", farm: "yyyyyyy", hseat: "yyyyyyy", leather: "nnyyyyy" },
     power: [115, 115, 115, 115, 115, 160, 160],
     torque: [143.8, 143.8, 143.8, 143.8, 143.8, 253, 253],
     claimed: [17.7, 17.7, 17.7, 17.7, 17.7, 18.4, 18.4],
@@ -52,7 +53,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [8, 8, 10.25, 10.25, 10.25, 10.25, 10.25],
   },
   "victoris": {
-    marks: { hill: "yyyyyyyyyyyyyyyyy", descent: "nnnnnnnnnnnyynnnn", psen: "yyyyyyyyyyyyyyyyy", farm: "yyyyyyyyyyyyyyyyy", hseat: "yyyyyyyyyyyyyyyyy" },
+    marks: { hill: "yyyyyyyyyyyyyyyyy", descent: "nnnnnnnnnnnyynnnn", psen: "yyyyyyyyyyyyyyyyy", farm: "yyyyyyyyyyyyyyyyy", hseat: "yyyyyyyyyyyyyyyyy", leather: "nnnn?yyn?n?yyyyyy" },
     power: [103, 103, 103, 92.45, 92.45, 103, 103, 92.45, 92.45, 92.45, 92.45, 103, 103, 92.45, 92.45, 92.45, 92.45],
     torque: [139, 139, 139, 122, 122, 139, 139, 122, 122, 122, 122, 139, 139, 122, 122, 122, 122],
     claimed: [21.06, 21.06, 21.06, 28.65, 28.65, 21.06, 21.06, 28.65, 28.65, 28.65, 28.65, 19.07, 19.07, 28.65, 28.65, 28.65, 28.65],
@@ -67,7 +68,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [7, 7, 7, 7, 7, 10.1, 10.1, 7, 7, 7, 7, 10.1, 10.1, 10.1, 10.1, 10.1, 10.1],
   },
   "elevate": {
-    marks: { hill: "yyyyy", descent: "?????", psen: "yyyyy", farm: "?????", hseat: "yyyyy" },
+    marks: { hill: "yyyyy", descent: "?????", psen: "yyyyy", farm: "?????", hseat: "yyyyy", leather: "nyyyy" },
     power: 121,
     torque: 145,
     claimed: 16.61,
@@ -82,7 +83,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [8, 8, 10.25, 10.25, 10.25],
   },
   "xuv": {
-    marks: { hill: "yyyyyyyy", descent: "nnnnnnnn", psen: "yyyyyyyy", farm: "yyyyyyyy", hseat: "yyyyyyyy" },
+    marks: { hill: "yyyyyyyy", descent: "nnnnnnnn", psen: "yyyyyyyy", farm: "yyyyyyyy", hseat: "yyyyyyyy", leather: "yyynynyy" },
     power: [111, 111, 111, 111, 130.5, 130.5, 130.5, 130.5],
     torque: [200, 200, 200, 200, 230, 230, 230, 230],
     claimed: [17.96, 17.96, 17.96, 17.96, 18.2, 18.2, 18.2, 18.2],
@@ -97,7 +98,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10.24,
   },
   "brezza": {
-    marks: { hill: "yyy", descent: "???", psen: "yyy", farm: "nny", hseat: "yyy" },
+    marks: { hill: "yyy", descent: "???", psen: "yyy", farm: "nny", hseat: "yyy", leather: "nny" },
     power: 103.05,
     torque: 139,
     claimed: 20.17,
@@ -112,7 +113,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [7, 7, 10.1],
   },
   "nexon": {
-    marks: { hill: "yyy?yyyyyyyyyyyyy", descent: "nnn?nnnnnnnnnnnnn", psen: "yyyyyyyyyyyyyyyyy", farm: "nyyyyyyyyyyyyyyyy", hseat: "nyyyyyyyyyyyyyyyy" },
+    marks: { hill: "yyy?yyyyyyyyyyyyy", descent: "nnn?nnnnnnnnnnnnn", psen: "yyyyyyyyyyyyyyyyy", farm: "nyyyyyyyyyyyyyyyy", hseat: "nyyyyyyyyyyyyyyyy", leather: "nnnnnnnnnnnnnnyyy" },
     power: 120,
     torque: 170,
     claimed: [17.18, 17.18, 17.18, 17.18, 17.18, 17.18, 17.18, 17.01, 17.18, 17.18, 17.01, 17.01, 17.01, 17.01, 17.01, 17.01, 17.01],
@@ -127,7 +128,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [7, 10.25, 10.25, 10.24, 10.25, 12.3, 10.25, 10.25, 12.3, 10.25, 12.3, 10.25, 12.3, 10.25, 10.25, 12.3, 10.25],
   },
   "aircross": {
-    marks: { hill: "yy", descent: "nn", psen: "yy", farm: "yy", hseat: "yy" },
+    marks: { hill: "yy", descent: "nn", psen: "yy", farm: "yy", hseat: "yy", leather: "yy" },
     power: 110,
     torque: 205,
     claimed: 17.6,
@@ -142,7 +143,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10.2,
   },
   "basalt": {
-    marks: { hill: "y?y", descent: "n?n", psen: "y?y", farm: "y?y", hseat: "y?y" },
+    marks: { hill: "y?y", descent: "n?n", psen: "y?y", farm: "y?y", hseat: "y?y", leather: "nyy" },
     power: 110,
     torque: 205,
     claimed: 18.7,
@@ -157,7 +158,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [10.23, null, 10.23],
   },
   "ec3": {
-    marks: { hill: "nnn", descent: "nnn", psen: "yyy", farm: "nnn", hseat: "nny" },
+    marks: { hill: "nnn", descent: "nnn", psen: "yyy", farm: "nnn", hseat: "nny", leather: "nny" },
     power: 57,
     torque: 143,
     claimed: 330,
@@ -172,7 +173,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [0, null, 10.23],
   },
   "alpha": {
-    marks: { hill: "yy", descent: "yy", psen: "yy", farm: "yy", hseat: "yy" },
+    marks: { hill: "yy", descent: "yy", psen: "yy", farm: "yy", hseat: "yy", leather: "??" },
     power: 165,
     torque: 196,
     claimed: 502,
@@ -187,7 +188,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 12.9,
   },
   "amaze": {
-    marks: { hill: "yyy", descent: "nnn", psen: "yyy", farm: "nnn", hseat: "yyy" },
+    marks: { hill: "yyy", descent: "nnn", psen: "yyy", farm: "nnn", hseat: "yyy", leather: "nnn" },
     power: 88.76,
     torque: 110,
     claimed: 19.46,
@@ -202,7 +203,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 8,
   },
   "city": {
-    marks: { hill: "yyy", descent: "nnn", psen: "yyy", farm: "yyy", hseat: "yyy" },
+    marks: { hill: "yyy", descent: "nnn", psen: "yyy", farm: "yyy", hseat: "yyy", leather: "nyy" },
     power: 121,
     torque: 145,
     claimed: 17.97,
@@ -217,7 +218,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [8, 10.1, 10.1],
   },
   "alcazar": {
-    marks: { hill: "y", descent: "y", psen: "y", farm: "y", hseat: "y" },
+    marks: { hill: "y", descent: "y", psen: "y", farm: "y", hseat: "y", leather: "n" },
     power: 160,
     torque: 253,
     claimed: 18,
@@ -232,7 +233,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10.25,
   },
   "bayon": {
-    marks: { hill: "yyyyyyyy", descent: "????????", psen: "yyyyyyyy", farm: "yyyyyyyy", hseat: "yyyyyyyy" },
+    marks: { hill: "yyyyyyyy", descent: "????????", psen: "yyyyyyyy", farm: "yyyyyyyy", hseat: "yyyyyyyy", leather: "nnnnyyyy" },
     power: 115,
     torque: 144,
     claimed: 18.6,
@@ -247,7 +248,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [10.25, 10.25, 10.25, 10.25, 10.25, 10.25, 12.3, 12.3],
   },
   "creta-electric": {
-    marks: { hill: "yyyy", descent: "yyyy", psen: "yyyy", farm: "yyyy", hseat: "yyyy" },
+    marks: { hill: "yyyy", descent: "yyyy", psen: "yyyy", farm: "yyyy", hseat: "yyyy", leather: "nyny" },
     power: [135, 135, 171, 135],
     torque: 255,
     claimed: [420, 420, 510, 420],
@@ -262,7 +263,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10.25,
   },
   "i20": {
-    marks: { hill: "yyyyy", descent: "nnnnn", psen: "yyyyy", farm: "yyyyy", hseat: "nnyyy" },
+    marks: { hill: "yyyyy", descent: "nnnnn", psen: "yyyyy", farm: "yyyyy", hseat: "nnyyy", leather: "nnyyy" },
     power: [88, 88, 88, 88, 120],
     torque: [114.7, 114.7, 114.7, 114.7, 172],
     claimed: 20,
@@ -277,7 +278,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [8, 8, 10.25, 10.25, 10.25],
   },
   "venue": {
-    marks: { hill: "yyyyyyy", descent: "nnnnnnn", psen: "yyyyyyy", farm: "yyyyyyy", hseat: "yyyyyyy" },
+    marks: { hill: "yyyyyyy", descent: "nnnnnnn", psen: "yyyyyyy", farm: "yyyyyyy", hseat: "yyyyyyy", leather: "nynyyyy" },
     power: 120,
     torque: 172,
     claimed: 20,
@@ -292,7 +293,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [10.25, 10.25, 10.25, 10.25, 12.3, 12.3, 12.3],
   },
   "verna": {
-    marks: { hill: "yyyyyy", descent: "nnnnnn", psen: "yyyyyy", farm: "yyyyyy", hseat: "yyyyyy" },
+    marks: { hill: "yyyyyy", descent: "nnnnnn", psen: "yyyyyy", farm: "yyyyyy", hseat: "yyyyyy", leather: "nyyyyy" },
     power: [115, 115, 115, 115, 160, 160],
     torque: [143.8, 143.8, 143.8, 143.8, 253, 253],
     claimed: [19.6, 19.6, 19.6, 19.6, 20.6, 20.6],
@@ -307,7 +308,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [8, 8, 10.25, 10.25, 10.25, 10.25],
   },
   "carens-clavis": {
-    marks: { hill: "yyyyyy", descent: "yyyyyy", psen: "yyyyyy", farm: "yyyyyy", hseat: "yyyyyy" },
+    marks: { hill: "yyyyyy", descent: "yyyyyy", psen: "yyyyyy", farm: "yyyyyy", hseat: "yyyyyy", leather: "yyyyyy" },
     power: 160,
     torque: 253,
     claimed: 16.66,
@@ -322,7 +323,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [8, 8, 8, 8, 12.25, 12.25],
   },
   "carens-clavis-ev": {
-    marks: { hill: "yyy", descent: "yyy", psen: "yyy", farm: "yyy", hseat: "yyy" },
+    marks: { hill: "yyy", descent: "yyy", psen: "yyy", farm: "yyy", hseat: "yyy", leather: "yyy" },
     power: 135,
     torque: 255,
     claimed: 404,
@@ -337,7 +338,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 12.25,
   },
   "sonet": {
-    marks: { hill: "yyyyy", descent: "?????", psen: "yyyyy", farm: "yyyyy", hseat: "yyyyy" },
+    marks: { hill: "yyyyy", descent: "?????", psen: "yyyyy", farm: "yyyyy", hseat: "yyyyy", leather: "yyyyy" },
     power: 119.6,
     torque: 172,
     claimed: 18.7,
@@ -352,7 +353,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [8, 8, 8, 10.25, 10.25],
   },
   "syros": {
-    marks: { hill: "yyyy", descent: "????", psen: "yyyy", farm: "yyyy", hseat: "yyyy" },
+    marks: { hill: "yyyy", descent: "????", psen: "yyyy", farm: "yyyy", hseat: "yyyy", leather: "yyyy" },
     power: 120,
     torque: 172,
     claimed: 17.68,
@@ -367,7 +368,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [10.25, 10.25, 12.3, 12.3],
   },
   "syros-ev": {
-    marks: { hill: "yyyyyyy", descent: "???????", psen: "yyyyyyy", farm: "yyyyyyy", hseat: "???????" },
+    marks: { hill: "yyyyyyy", descent: "???????", psen: "yyyyyyy", farm: "yyyyyyy", hseat: "???????", leather: "yyyyyyy" },
     power: [135, 135, 135, 171, 171, 171, 171],
     torque: 255,
     claimed: [443, 443, 443, 526, 526, 526, 526],
@@ -382,7 +383,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 12.3,
   },
   "scorpio-n": {
-    marks: { hill: "yy", descent: "yy", psen: "yy", farm: "??", hseat: "yy" },
+    marks: { hill: "yy", descent: "yy", psen: "yy", farm: "??", hseat: "yy", leather: "ny" },
     power: 203,
     torque: 380,
     claimed: null,
@@ -397,7 +398,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [8, 12.29],
   },
   "thar-og": {
-    marks: { hill: "????", descent: "yyyy", psen: "yyyy", farm: "????", hseat: "yyyy" },
+    marks: { hill: "????", descent: "yyyy", psen: "yyyy", farm: "????", hseat: "yyyy", leather: "nyny" },
     power: 162,
     torque: 330,
     claimed: null,
@@ -412,7 +413,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10.25,
   },
   "thar-roxx": {
-    marks: { hill: "yy?y", descent: "yy?y", psen: "yyyy", farm: "yyyy", hseat: "yy?y" },
+    marks: { hill: "yy?y", descent: "yy?y", psen: "yyyy", farm: "yyyy", hseat: "yy?y", leather: "nyyy" },
     power: 177,
     torque: 380,
     claimed: null,
@@ -427,7 +428,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10.25,
   },
   "xuv-3xo-ev": {
-    marks: { hill: "??", descent: "??", psen: "??", farm: "yy", hseat: "yy" },
+    marks: { hill: "??", descent: "??", psen: "??", farm: "yy", hseat: "yy", leather: "ny" },
     power: 150,
     torque: 310,
     claimed: 351,
@@ -442,7 +443,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10.25,
   },
   "xuv-7xo": {
-    marks: { hill: "yy", descent: "yy", psen: "yy", farm: "yy", hseat: "yy" },
+    marks: { hill: "yy", descent: "yy", psen: "yy", farm: "yy", hseat: "yy", leather: "nn" },
     power: 202,
     torque: 380,
     claimed: null,
@@ -457,7 +458,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 12.3,
   },
   "xuv400": {
-    marks: { hill: "nyy", descent: "nnn", psen: "yyy", farm: "yyy", hseat: "nyy" },
+    marks: { hill: "nyy", descent: "nnn", psen: "yyy", farm: "yyy", hseat: "nyy", leather: "nyy" },
     power: 150,
     torque: 310,
     claimed: [359, 359, 456],
@@ -472,7 +473,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [0, 10.25, 10.25],
   },
   "baleno": {
-    marks: { hill: "??????", descent: "??????", psen: "yyyyyy", farm: "??????", hseat: "nnyyyy" },
+    marks: { hill: "??????", descent: "??????", psen: "yyyyyy", farm: "??????", hseat: "nnyyyy", leather: "nnnnyy" },
     power: [82.93, 69.75, 82.93, 69.75, 82.93, 82.93],
     torque: [112.4, 101.8, 112.4, 101.8, 112.4, 112.4],
     claimed: [24.77, 34.47, 24.77, 34.47, 24.77, 24.77],
@@ -487,7 +488,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [7, 7, 9, 9, 9, 9],
   },
   "e-vitara": {
-    marks: { hill: "yyy", descent: "nnn", psen: "yyy", farm: "yyy", hseat: "yyy" },
+    marks: { hill: "yyy", descent: "nnn", psen: "yyy", farm: "yyy", hseat: "yyy", leather: "nny" },
     power: [144, 174, 174],
     torque: 193,
     claimed: [440, 543, 543],
@@ -502,7 +503,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10.1,
   },
   "ertiga": {
-    marks: { hill: "yyy", descent: "nnn", psen: "yyy", farm: "nyy", hseat: "nyy" },
+    marks: { hill: "yyy", descent: "nnn", psen: "yyy", farm: "nyy", hseat: "nyy", leather: "nnn" },
     power: 103,
     torque: 136.8,
     claimed: 20.3,
@@ -517,7 +518,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [0, 7, 7],
   },
   "fronx": {
-    marks: { hill: "yyyy", descent: "nnnn", psen: "yyyy", farm: "nnyy", hseat: "nnyy" },
+    marks: { hill: "yyyy", descent: "nnnn", psen: "yyyy", farm: "nnyy", hseat: "nnyy", leather: "nnnn" },
     power: [89.73, 89.73, 100.06, 100.06],
     torque: [113, 113, 147.6, 147.6],
     claimed: [22.89, 22.89, 20.01, 20.01],
@@ -532,7 +533,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [7, 7, 7, 9],
   },
   "grand-vitara": {
-    marks: { hill: "yyyyyyyyyyyy", descent: "nnnnnnnynynn", psen: "yyyyyyyyyyyy", farm: "yyyyyyyyyyyy", hseat: "yyyyyyyyyyyy" },
+    marks: { hill: "yyyyyyyyyyyy", descent: "nnnnnnnynynn", psen: "yyyyyyyyyyyy", farm: "yyyyyyyyyyyy", hseat: "yyyyyyyyyyyy", leather: "nnnnyynynyyy" },
     power: [103.06, 103.06, 103.06, 116, 103.06, 103.06, 116, 103.06, 116, 103.06, 116, 116],
     torque: [139, 139, 139, 122, 139, 139, 122, 139, 122, 139, 122, 122],
     claimed: [20.58, 20.58, 20.58, 27.97, 20.58, 20.58, 27.97, 19.2, 27.97, 19.2, 27.97, 27.97],
@@ -547,7 +548,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [7, 9, 9, 7, 9, 9, 9, 9, 9, 9, 9, 9],
   },
   "jimny": {
-    marks: { hill: "yy", descent: "yy", psen: "yy", farm: "nn", hseat: "nn" },
+    marks: { hill: "yy", descent: "yy", psen: "yy", farm: "nn", hseat: "nn", leather: "nn" },
     power: 104.8,
     torque: 134.2,
     claimed: 16.39,
@@ -562,7 +563,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [7, 9],
   },
   "xl6": {
-    marks: { hill: "yyy", descent: "nnn", psen: "yyy", farm: "yyy", hseat: "yyy" },
+    marks: { hill: "yyy", descent: "nnn", psen: "yyy", farm: "yyy", hseat: "yyy", leather: "nyy" },
     power: 103,
     torque: 136.8,
     claimed: 20.27,
@@ -577,7 +578,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 7,
   },
   "astor": {
-    marks: { hill: "yyy", descent: "yyy", psen: "yyy", farm: "yyy", hseat: "yyy" },
+    marks: { hill: "yyy", descent: "yyy", psen: "yyy", farm: "yyy", hseat: "yyy", leather: "yyy" },
     power: 110,
     torque: 144,
     claimed: null,
@@ -592,7 +593,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10.1,
   },
   "comet": {
-    marks: { hill: "nnnnn", descent: "nnnnn", psen: "yyyyy", farm: "nnnnn", hseat: "nnnnn" },
+    marks: { hill: "nnnnn", descent: "nnnnn", psen: "yyyyy", farm: "nnnnn", hseat: "nnnnn", leather: "nnnyy" },
     power: 42,
     torque: 110,
     claimed: 230,
@@ -607,7 +608,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [0, 10.25, 10.25, 10.25, 10.25],
   },
   "hector": {
-    marks: { hill: "yyyyy", descent: "nnnnn", psen: "yyyyy", farm: "yyyyy", hseat: "yyyyy" },
+    marks: { hill: "yyyyy", descent: "nnnnn", psen: "yyyyy", farm: "yyyyy", hseat: "yyyyy", leather: "yyyyy" },
     power: 143,
     torque: 250,
     claimed: 12.34,
@@ -622,7 +623,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 14,
   },
   "hector-tomahawk-ev": {
-    marks: { hill: "?", descent: "y", psen: "y", farm: "y", hseat: "?" },
+    marks: { hill: "?", descent: "y", psen: "y", farm: "y", hseat: "?", leather: "?" },
     power: 204,
     torque: 310,
     claimed: 517,
@@ -637,7 +638,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 12.8,
   },
   "windsor": {
-    marks: { hill: "yyyyyy", descent: "yyyyyy", psen: "yyyyyy", farm: "yyyyyy", hseat: "yyyyyy" },
+    marks: { hill: "yyyyyy", descent: "yyyyyy", psen: "yyyyyy", farm: "yyyyyy", hseat: "yyyyyy", leather: "nyyyyy" },
     power: 136,
     torque: 200,
     claimed: [332, 332, 332, 332, 449, 449],
@@ -652,7 +653,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [10.1, 15.6, 15.6, 15.6, 15.6, 15.6],
   },
   "zs-ev": {
-    marks: { hill: "yyy", descent: "yyy", psen: "yyy", farm: "yyy", hseat: "yyy" },
+    marks: { hill: "yyy", descent: "yyy", psen: "yyy", farm: "yyy", hseat: "yyy", leather: "nny" },
     power: 176.75,
     torque: 280,
     claimed: 461,
@@ -667,7 +668,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10.1,
   },
   "magnite": {
-    marks: { hill: "yyyyyyyyyy", descent: "nnnnnnnnnn", psen: "yyyyyyyyyy", farm: "nyyynyyyyy", hseat: "yyyyyyyyyy" },
+    marks: { hill: "yyyyyyyyyy", descent: "nnnnnnnnnn", psen: "yyyyyyyyyy", farm: "nyyynyyyyy", hseat: "yyyyyyyyyy", leather: "nnnynynnyy" },
     power: [72, 72, 72, 72, 100, 72, 100, 100, 100, 100],
     torque: [96, 96, 96, 96, 152, 96, 152, 152, 152, 152],
     claimed: [19.7, 19.7, 19.7, 19.7, 17.9, 19.7, 17.9, 17.9, 17.9, 17.9],
@@ -682,7 +683,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [9, 8, 8, 8, 9, 8, 8, 8, 8, 8],
   },
   "tekton": {
-    marks: { hill: "yyyy", descent: "nnny", psen: "yyyy", farm: "yyyy", hseat: "yyyy" },
+    marks: { hill: "yyyy", descent: "nnny", psen: "yyyy", farm: "yyyy", hseat: "yyyy", leather: "nyyy" },
     power: 163,
     torque: 280,
     claimed: 18.5,
@@ -697,7 +698,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10.1,
   },
   "duster": {
-    marks: { hill: "yyyyyyy", descent: "nnynynn", psen: "yyyyyyy", farm: "yyyyyyy", hseat: "yyyyyyy" },
+    marks: { hill: "yyyyyyy", descent: "nnynynn", psen: "yyyyyyy", farm: "yyyyyyy", hseat: "yyyyyyy", leather: "nnnnyny" },
     power: [163, 163, 163, 160, 163, 160, 160],
     torque: [280, 280, 280, 175, 280, 175, 175],
     claimed: [18.45, 18.45, 18.45, null, 18.45, null, null],
@@ -712,7 +713,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10.1,
   },
   "kiger": {
-    marks: { hill: "yyyy", descent: "????", psen: "yyyy", farm: "yyyy", hseat: "yyyy" },
+    marks: { hill: "yyyy", descent: "????", psen: "yyyy", farm: "yyyy", hseat: "yyyy", leather: "nnny" },
     power: [72, 72, 100, 100],
     torque: [96, 96, 160, 160],
     claimed: [19.83, 19.83, 17.63, 17.63],
@@ -727,7 +728,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 8,
   },
   "kushaq": {
-    marks: { hill: "????????", descent: "????????", psen: "yyyyyyyy", farm: "yyyyyyyy", hseat: "yyyyyyyy" },
+    marks: { hill: "????????", descent: "????????", psen: "yyyyyyyy", farm: "yyyyyyyy", hseat: "yyyyyyyy", leather: "nnnnyyyy" },
     power: [115.56, 115.56, 115.56, 149.55, 115.56, 115.56, 149.55, 149.55],
     torque: [178, 178, 178, 250, 178, 178, 250, 250],
     claimed: [19.09, 19.09, 19.09, 18.72, 19.09, 19.09, 18.72, 18.72],
@@ -742,7 +743,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [7, 10.01, 10.01, 10.01, 10.01, 10.01, 10.01, 10.01],
   },
   "kylaq": {
-    marks: { hill: "nny?yy", descent: "nnnynn", psen: "yyyyyy", farm: "yyyyyy", hseat: "yyy?yy" },
+    marks: { hill: "nny?yy", descent: "nnnynn", psen: "yyyyyy", farm: "yyyyyy", hseat: "yyy?yy", leather: "nnnyyy" },
     power: 115,
     torque: 178,
     claimed: 19.05,
@@ -757,7 +758,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [0, 7, 10, null, 10, 10],
   },
   "slavia": {
-    marks: { hill: "???????", descent: "???????", psen: "yyyyyyy", farm: "nyyyyyy", hseat: "yyyyyyy" },
+    marks: { hill: "???????", descent: "???????", psen: "yyyyyyy", farm: "nyyyyyy", hseat: "yyyyyyy", leather: "nnnyyyy" },
     power: [115, 115, 115, 115, 115, 150, 150],
     torque: [178, 178, 178, 178, 178, 250, 250],
     claimed: [19.5, 19.5, 19.5, 19.5, 19.5, 18.79, 18.79],
@@ -772,7 +773,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [7, 10.1, 10.1, 10.1, 10.1, 10.1, 10.1],
   },
   "altroz": {
-    marks: { hill: "nnn?n?n??nn?", descent: "nnn?n?n??nn?", psen: "yyyyyyyyyyyy", farm: "nny?y?y??yy?", hseat: "yyy?y?y??yy?" },
+    marks: { hill: "nnn?n?n??nn?", descent: "nnn?n?n??nn?", psen: "yyyyyyyyyyyy", farm: "nny?y?y??yy?", hseat: "yyy?y?y??yy?", leather: "nnnnnnnnnnnn" },
     power: [88, 88, 88, 73.5, 88, 73.5, 88, 73.5, 73.5, 88, 88, 73.5],
     torque: [115, 115, 115, 103, 115, 103, 115, 103, 103, 115, 115, 103],
     claimed: null,
@@ -787,7 +788,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [7, 7, 10.2, 7, 10.2, 7, 10.2, 10.2, 10.2, 10.2, 10.2, 10.2],
   },
   "curvv": {
-    marks: { hill: "?????????", descent: "yyyyyyyyy", psen: "yyyyyyyyy", farm: "yyyyyyyyy", hseat: "yyyyyyyyy" },
+    marks: { hill: "?????????", descent: "yyyyyyyyy", psen: "yyyyyyyyy", farm: "yyyyyyyyy", hseat: "yyyyyyyyy", leather: "nyyyyyyyy" },
     power: [120, 120, 120, 120, 120, 120, 120, 125, 125],
     torque: [170, 170, 170, 170, 170, 170, 170, 225, 225],
     claimed: null,
@@ -802,7 +803,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [10.25, 10.25, 10.25, 10.25, 10.25, 12.3, 12.3, 12.3, 12.3],
   },
   "curvv-ev": {
-    marks: { hill: "yyy", descent: "yyy", psen: "yyy", farm: "yyy", hseat: "yyy" },
+    marks: { hill: "yyy", descent: "yyy", psen: "yyy", farm: "yyy", hseat: "yyy", leather: "yyy" },
     power: 167,
     torque: 215,
     claimed: 502,
@@ -817,7 +818,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10.25,
   },
   "harrier": {
-    marks: { hill: "yyyyyy", descent: "nnnnnn", psen: "yyyyyy", farm: "yyyyyy", hseat: "yyyyyy" },
+    marks: { hill: "yyyyyy", descent: "nnnnnn", psen: "yyyyyy", farm: "yyyyyy", hseat: "yyyyyy", leather: "nnyyyy" },
     power: 170,
     torque: 280,
     claimed: null,
@@ -832,7 +833,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10.2,
   },
   "nexon-ev": {
-    marks: { hill: "yyyyyyy", descent: "nynyyyy", psen: "yyyyyyy", farm: "nnnyyyy", hseat: "yyyyyyy" },
+    marks: { hill: "yyyyyyy", descent: "nynyyyy", psen: "yyyyyyy", farm: "nnnyyyy", hseat: "yyyyyyy", leather: "nnnyyyy" },
     power: [129, 145, 145, 145, 145, 145, 145],
     torque: 215,
     claimed: [275, 489, 489, 489, 489, 489, 489],
@@ -847,7 +848,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [7, 7, 10.25, 10, 12.3, 12.3, 12.3],
   },
   "punch": {
-    marks: { hill: "yyyyyyyyy", descent: "nnnnynnyy", psen: "yyyyyyyyy", farm: "yyyyyyyyy", hseat: "yyyyyyyyy" },
+    marks: { hill: "yyyyyyyyy", descent: "nnnnynnyy", psen: "yyyyyyyyy", farm: "yyyyyyyyy", hseat: "yyyyyyyyy", leather: "nnnnnnnnn" },
     power: [87.8, 87.8, 87.8, 73.4, 87.8, 73.4, 73.4, 87.8, 73.4],
     torque: [115, 115, 115, 103, 115, 103, 103, 115, 103],
     claimed: null,
@@ -862,7 +863,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [8, 8, 8, 8, 10.25, 8, 8, 10.25, 10.25],
   },
   "punch-ev": {
-    marks: { hill: "yyyyyy", descent: "nnnyyy", psen: "yyyyyy", farm: "nnnnyy", hseat: "yyyyyy" },
+    marks: { hill: "yyyyyy", descent: "nnnyyy", psen: "yyyyyy", farm: "nnnnyy", hseat: "yyyyyy", leather: "nnnnny" },
     power: [88.4, 88.4, 129, 129, 129, 129],
     torque: 154,
     claimed: [375, 375, 468, 468, 468, 468],
@@ -877,7 +878,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [0, 8, 8, 8, 10.24, 10.24],
   },
   "safari": {
-    marks: { hill: "yyy", descent: "nnn", psen: "yyy", farm: "yyy", hseat: "yyy" },
+    marks: { hill: "yyy", descent: "nnn", psen: "yyy", farm: "yyy", hseat: "yyy", leather: "nny" },
     power: 170,
     torque: 280,
     claimed: null,
@@ -892,7 +893,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10.2,
   },
   "sierra-ev": {
-    marks: { hill: "y", descent: "y", psen: "?", farm: "?", hseat: "?" },
+    marks: { hill: "y", descent: "y", psen: "?", farm: "?", hseat: "?", leather: "n" },
     power: 238,
     torque: 315,
     claimed: 535,
@@ -907,7 +908,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 12.29,
   },
   "tiago-ev": {
-    marks: { hill: "nnny", descent: "nnnn", psen: "yyyy", farm: "nnny", hseat: "nnny" },
+    marks: { hill: "nnny", descent: "nnnn", psen: "yyyy", farm: "nnny", hseat: "nnny", leather: "nnnn" },
     power: [61, 61, 74.78, 74.78],
     torque: [110, 110, 114, 114],
     claimed: [226, 226, 285, 285],
@@ -922,7 +923,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [0, 8, 8, 10.25],
   },
   "tigor-ev": {
-    marks: { hill: "nnnn", descent: "nnnn", psen: "yyyy", farm: "nnyy", hseat: "yyyy" },
+    marks: { hill: "nnnn", descent: "nnnn", psen: "yyyy", farm: "nnyy", hseat: "yyyy", leather: "nnny" },
     power: 74.7,
     torque: 170,
     claimed: 315,
@@ -937,7 +938,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [0, 7, 7, 7],
   },
   "glanza": {
-    marks: { hill: "??????", descent: "??????", psen: "yyyyyy", farm: "yyyyyy", hseat: "nnyyyy" },
+    marks: { hill: "??????", descent: "??????", psen: "yyyyyy", farm: "yyyyyy", hseat: "nnyyyy", leather: "nnnnyy" },
     power: [83, 69.7, 83, 69.7, 83, 83],
     torque: [112, 101.8, 112, 101.8, 112, 112],
     claimed: [24.77, 34.47, 24.77, 34.47, 24.77, 24.77],
@@ -952,7 +953,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [7, 7, 9, 9, 9, 9],
   },
   "innova-hycross": {
-    marks: { hill: "yyyy", descent: "????", psen: "yyyy", farm: "yyyy", hseat: "yyyy" },
+    marks: { hill: "yyyy", descent: "????", psen: "yyyy", farm: "yyyy", hseat: "yyyy", leather: "nn??" },
     power: [173, 173, 197.13, 197.13],
     torque: [206, 206, 188, 188],
     claimed: [null, null, 22.58, 22.58],
@@ -967,7 +968,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 8,
   },
   "rumion": {
-    marks: { hill: "yyy", descent: "nnn", psen: "yyy", farm: "nyy", hseat: "nyy" },
+    marks: { hill: "yyy", descent: "nnn", psen: "yyy", farm: "nyy", hseat: "nyy", leather: "nnn" },
     power: 103,
     torque: 137,
     claimed: 20.11,
@@ -982,7 +983,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [0, 7, 7],
   },
   "urban-cruiser-hyryder": {
-    marks: { hill: "yyyyyy", descent: "??????", psen: "yyyyyy", farm: "yyyyyy", hseat: "yyyyyy" },
+    marks: { hill: "yyyyyy", descent: "??????", psen: "yyyyyy", farm: "yyyyyy", hseat: "yyyyyy", leather: "nnnnny" },
     power: [103.06, 103.06, 115.56, 103.06, 115.56, 115.56],
     torque: [136.8, 136.8, 122, 136.8, 122, 122],
     claimed: [20.58, 20.58, 27.97, 20.58, 27.97, 27.97],
@@ -997,7 +998,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [7, 9, 7, 9, 9, 9],
   },
   "urban-cruiser-taisor": {
-    marks: { hill: "yyyy", descent: "nnnn", psen: "yyyy", farm: "nnyy", hseat: "nnyy" },
+    marks: { hill: "yyyy", descent: "nnnn", psen: "yyyy", farm: "nnyy", hseat: "nnyy", leather: "nnnn" },
     power: [89.73, 89.73, 100.06, 100.06],
     torque: [113, 113, 147.6, 147.6],
     claimed: [22.79, 22.79, 19.86, 19.86],
@@ -1012,7 +1013,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [7, 7, 7, 9],
   },
   "vf6": {
-    marks: { hill: "yy", descent: "n?", psen: "yy", farm: "yy", hseat: "yy" },
+    marks: { hill: "yy", descent: "n?", psen: "yy", farm: "yy", hseat: "yy", leather: "ny" },
     power: [177, 204],
     torque: [250, 310],
     claimed: [468, 463],
@@ -1027,7 +1028,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 12.9,
   },
   "taigun": {
-    marks: { hill: "yyyyyy", descent: "??????", psen: "yyyyyy", farm: "yyyyyy", hseat: "yyyyyy" },
+    marks: { hill: "yyyyyy", descent: "??????", psen: "yyyyyy", farm: "yyyyyy", hseat: "yyyyyy", leather: "nnnyyy" },
     power: [115, 115, 115, 115, 150, 150],
     torque: [178, 178, 178, 178, 250, 250],
     claimed: [19.54, 19.54, 19.54, 19.54, 18.85, 18.85],
@@ -1042,7 +1043,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10.09,
   },
   "virtus": {
-    marks: { hill: "yyyyyy", descent: "nnnnnn", psen: "yyyyyy", farm: "yyyyyy", hseat: "yyyyyy" },
+    marks: { hill: "yyyyyy", descent: "nnnnnn", psen: "yyyyyy", farm: "yyyyyy", hseat: "yyyyyy", leather: "nnnyyy" },
     power: [115, 115, 115, 115, 150, 150],
     torque: [178, 178, 178, 178, 250, 250],
     claimed: [18.7, 18.7, 18.7, 18.7, 19.62, 19.62],
@@ -1057,7 +1058,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10,
   },
   "gravite": {
-    marks: { hill: "yy", descent: "nn", psen: "yy", farm: "ny", hseat: "ny" },
+    marks: { hill: "yy", descent: "nn", psen: "yy", farm: "ny", hseat: "ny", leather: "ny" },
     power: 72,
     torque: 96,
     claimed: 19.6,
@@ -1072,7 +1073,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 8,
   },
   "triber": {
-    marks: { hill: "y", descent: "n", psen: "y", farm: "y", hseat: "y" },
+    marks: { hill: "y", descent: "n", psen: "y", farm: "y", hseat: "y", leather: "n" },
     power: 72,
     torque: 96,
     claimed: 19.59,
@@ -1087,7 +1088,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 8,
   },
   "c3": {
-    marks: { hill: "y", descent: "n", psen: "y", farm: "n", hseat: "y" },
+    marks: { hill: "y", descent: "n", psen: "y", farm: "n", hseat: "y", leather: "n" },
     power: 110,
     torque: 205,
     claimed: 18.3,
@@ -1102,7 +1103,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 10.2,
   },
   "exter": {
-    marks: { hill: "yyyyy", descent: "nnnnn", psen: "yyyyy", farm: "yyyyy", hseat: "yyyyy" },
+    marks: { hill: "yyyyy", descent: "nnnnn", psen: "yyyyy", farm: "yyyyy", hseat: "yyyyy", leather: "yyyyy" },
     power: 83,
     torque: 113.8,
     claimed: null,
@@ -1117,7 +1118,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 8,
   },
   "nios": {
-    marks: { hill: "nyyyyy", descent: "nnnnnn", psen: "yyyyyy", farm: "nnnnnn", hseat: "yyyyyy" },
+    marks: { hill: "nyyyyy", descent: "nnnnnn", psen: "yyyyyy", farm: "nnnnnn", hseat: "yyyyyy", leather: "nnnnnn" },
     power: 83,
     torque: 113.8,
     claimed: 16,
@@ -1132,7 +1133,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [6.75, 8, 8, 8, 8, 8],
   },
   "aura": {
-    marks: { hill: "y", descent: "n", psen: "y", farm: "n", hseat: "y" },
+    marks: { hill: "y", descent: "n", psen: "y", farm: "n", hseat: "y", leather: "n" },
     power: 83,
     torque: 113.8,
     claimed: 17,
@@ -1147,7 +1148,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 8,
   },
   "swift": {
-    marks: { hill: "yyyyyyy", descent: "nnnnnnn", psen: "yyyyyyy", farm: "nnnnnnn", hseat: "nnnynyy" },
+    marks: { hill: "yyyyyyy", descent: "nnnnnnn", psen: "yyyyyyy", farm: "nnnnnnn", hseat: "nnnynyy", leather: "nnnnnnn" },
     power: [81.58, 81.58, 69.75, 81.58, 69.75, 81.58, 69.75],
     torque: [111.7, 111.7, 101.8, 111.7, 101.8, 111.7, 101.8],
     claimed: [25.75, 25.75, 35.34, 25.75, 35.34, 25.75, 35.34],
@@ -1162,7 +1163,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [7, 7, 7, 7, 7, 9, 7],
   },
   "dzire": {
-    marks: { hill: "yyyyy", descent: "nnnnn", psen: "yyyyy", farm: "nyyyy", hseat: "yyyyy" },
+    marks: { hill: "yyyyy", descent: "nnnnn", psen: "yyyyy", farm: "nyyyy", hseat: "yyyyy", leather: "nnnnn" },
     power: [81.58, 69.75, 81.58, 81.58, 69.75],
     torque: [111.7, 101.8, 111.7, 111.7, 101.8],
     claimed: [25.71, 36.47, 25.71, 25.71, 36.47],
@@ -1177,7 +1178,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [7, 7, 7, 9, 7],
   },
   "wagon-r": {
-    marks: { hill: "n", descent: "n", psen: "y", farm: "?", hseat: "n" },
+    marks: { hill: "n", descent: "n", psen: "y", farm: "?", hseat: "n", leather: "n" },
     power: 83,
     torque: 113,
     claimed: 20.52,
@@ -1192,7 +1193,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: 7,
   },
   "tiago": {
-    marks: { hill: "ynyyyyy", descent: "nnnnnnn", psen: "yyyyyyy", farm: "ynynyyy", hseat: "yyyyyyy" },
+    marks: { hill: "ynyyyyy", descent: "nnnnnnn", psen: "yyyyyyy", farm: "ynynyyy", hseat: "yyyyyyy", leather: "nnnnnnn" },
     power: [86, 75.5, 86, 75.5, 86, 75.5, 75.5],
     torque: [113, 96.5, 113, 96.5, 113, 96.5, 96.5],
     claimed: null,
@@ -1207,7 +1208,7 @@ export const SPECS: Record<string, CarSpecs> = {
     screen: [8, 0, 10.25, 8, 10.25, 8, 10.25],
   },
   "aeris": {
-    marks: { hill: "????????", descent: "nynyyyyy", psen: "yyyyyyyy", farm: "nynyyyyy", hseat: "yyyyyyyy" },
+    marks: { hill: "????????", descent: "nynyyyyy", psen: "yyyyyyyy", farm: "nynyyyyy", hseat: "yyyyyyyy", leather: "nnnnnyny" },
     power: [86, 86, 75.5, 86, 75.5, 86, 75.5, 75.5],
     torque: [113, 113, 96.5, 113, 96.5, 113, 96.5, 96.5],
     claimed: null,

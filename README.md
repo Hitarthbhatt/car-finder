@@ -20,7 +20,7 @@ npm run build
 | --- | --- |
 | Cars, variants, prices, features | `src/data/cars.ts`, `src/data/moreCars.ts` |
 | Feature names and starting importance | `src/data/features.ts` |
-| Key facts (power, mileage, size, tyres, screen) and 5 more features | `src/data/specs.ts` |
+| Key facts (power, mileage, size, tyres, screen) and 6 more features | `src/data/specs.ts` |
 | Crash test stars, adult and child | `src/data/safety.ts` |
 | State tax, BH tax, insurance estimate | `src/lib/pricing.ts` |
 | Score and best variant | `src/lib/match.ts` |

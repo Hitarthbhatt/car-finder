@@ -152,14 +152,14 @@ describe('pricing', () => {
 describe('matching', () => {
   const s = car('sierra')
   it('scores important features by default', () => expect(scoreOf(s, 0, prefs())).toEqual({ has: 10, of: 14, unknown: 2 }))
-  it('shows all 45 features until something is ticked', () => {
-    expect(visibleFeatures(prefs())).toHaveLength(45)
+  it('shows all 46 features until something is ticked', () => {
+    expect(visibleFeatures(prefs())).toHaveLength(46)
     expect(visibleFeatures(prefs({ ticked: ['sun', 'cam'] })).map((f) => f.id)).toEqual(['cam', 'sun'])
   })
   it('scores only ticked features, whatever their importance', () => expect(scoreOf(s, 0, prefs({ ticked: ['sun', 'cam'] }))).toEqual({ has: 1, of: 2, unknown: 0 }))
   it('never divides by zero when nothing is important', () => {
     const importance = Object.fromEntries(FEATURES.map((f) => [f.id, 'not' as const]))
-    expect(scoreOf(s, 0, prefs({ importance })).of).toBe(45)
+    expect(scoreOf(s, 0, prefs({ importance })).of).toBe(46)
   })
   it('does not count unconfirmed features as available', () => {
     const only = prefs({ ticked: FEATURES.filter((f) => s.features[f.id][0] === '?').map((f) => f.id) })
@@ -210,6 +210,12 @@ describe('spec page data', () => {
     expect(has('swift', 'ZXi', 'hill')).toBe('yes')
     expect(has('swift', 'ZXi', 'farm')).toBe('no')
     expect(has('swift', 'VXi', 'hseat')).toBe('no')
+    expect(has('swift', 'VXi', 'leather')).toBe('no')
+    expect(has('creta', 'EX (O)', 'leather')).toBe('no')
+    expect(has('creta', 'King', 'leather')).toBe('yes')
+    // Sources disagreed on these two, and a third one settled them.
+    expect(has('xuv', 'AX5', 'leather')).toBe('no')
+    expect(has('urban-cruiser-hyryder', 'Petrol V Hybrid', 'leather')).toBe('yes')
   })
   it('shows range for electric cars and km/kg for CNG', () => {
     expect(fact('comet', 'Excite', 'Range, company claim')).toBe('230 km')

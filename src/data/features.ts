@@ -25,6 +25,7 @@ export const FEATURES = [
   { id: "rac", name: "Rear AC vents", group: "Comfort", importance: "important", why: "Cools the back seat faster." },
   { id: "hseat", name: "Height-adjustable driver seat", group: "Comfort", importance: "good", why: "Lets you raise or lower the seat for a better view." },
   { id: "farm", name: "Front armrest", group: "Comfort", importance: "good", why: "Rests your arm on long drives." },
+  { id: "leather", name: "Leather seats", group: "Comfort", importance: "good", why: "Real or artificial leather, on all or part of the seat. Easy to wipe clean." },
   { id: "vent", name: "Ventilated front seats", group: "Comfort", importance: "good", why: "Blows air through the seat in hot weather." },
   { id: "pseat", name: "Powered driver seat", group: "Comfort", importance: "not", why: "Adjusts the seat with buttons." },
   { id: "push", name: "Push-button start", group: "Comfort", importance: "good", why: "Starts the car with the key in your pocket." },

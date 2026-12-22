@@ -47,7 +47,7 @@ export interface Car {
 }
 
 /** Features kept in data/specs.ts, apart from the car lists. */
-export type SpecFeatureId = 'hill' | 'descent' | 'psen' | 'farm' | 'hseat'
+export type SpecFeatureId = 'hill' | 'descent' | 'psen' | 'farm' | 'hseat' | 'leather'
 /** A car as typed in the car lists, before the spec page data is joined. */
 export type CarData = Omit<Car, 'features'> & { features: Record<Exclude<FeatureId, SpecFeatureId>, string> }
 
