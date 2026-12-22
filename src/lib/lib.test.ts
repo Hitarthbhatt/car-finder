@@ -5,7 +5,7 @@ import { SAFETY } from '../data/safety'
 import { SPECS } from '../data/specs'
 import { FEATURES } from '../data/features'
 import { factsOf } from './facts'
-import { availability, bestVariant, levelOf, scoreOf, visibleFeatures } from './match'
+import { availability, bestVariant, changesBetween, importanceOf, levelOf, scoreOf, visibleFeatures } from './match'
 import { bhTax, priceOf, rupees, stateTax } from './pricing'
 import type { Preferences } from './types'
 import { DEFAULTS, readPreferences } from './usePreferences'
@@ -201,6 +201,37 @@ describe('matching', () => {
   })
   it('falls back to the cheapest variant when nothing fits the budget', () => {
     expect(bestVariant(s, prefs({ budget: 10 }))).toBe(0)
+  })
+})
+
+describe('what changes between variants', () => {
+  const ids = (list: { id: string }[]) => list.map((f) => f.id).sort()
+  it('finds what a dearer variant adds, and the reverse as removed', () => {
+    const [from, to] = [at('seltos', 'GTX'), at('seltos', 'GTX (A)')]
+    expect(ids(changesBetween(car('seltos'), from, to, prefs()).added)).toContain('adas')
+    expect(ids(changesBetween(car('seltos'), to, from, prefs()).removed)).toContain('adas')
+  })
+  it('never calls an unconfirmed feature added or removed, for any pair of variants', () => {
+    for (const c of CARS) for (let i = 1; i < c.variants.length; i++) {
+      const there = changesBetween(c, i - 1, i, prefs())
+      const back = changesBetween(c, i, i - 1, prefs())
+      for (const f of there.added) expect([availability(c, i - 1, f.id), availability(c, i, f.id)], `${c.name} ${f.id}`).toEqual(['no', 'yes'])
+      for (const f of there.unsure) expect([availability(c, i - 1, f.id), availability(c, i, f.id)], `${c.name} ${f.id}`).toContain('unknown')
+      expect(ids(back.removed), c.name).toEqual(ids(there.added))
+      expect(ids(back.added), c.name).toEqual(ids(there.removed))
+    }
+  })
+  it('lists important features first and only the ticked ones when some are ticked', () => {
+    const c = car('seltos')
+    const p = prefs()
+    const levels = changesBetween(c, 0, c.variants.length - 1, p).added.map((f) => ['important', 'good', 'not'].indexOf(importanceOf(f, p)))
+    expect(levels.length).toBeGreaterThan(1)
+    expect(levels).toEqual([...levels].sort())
+    const ticked = changesBetween(c, at('seltos', 'GTX'), at('seltos', 'GTX (A)'), prefs({ ticked: ['adas'] }))
+    expect(ids([...ticked.added, ...ticked.removed, ...ticked.unsure])).toEqual(['adas'])
+  })
+  it('has no changes between a variant and itself', () => {
+    expect(changesBetween(car('creta'), 2, 2, prefs())).toEqual({ added: [], removed: [], unsure: [] })
   })
 })
 

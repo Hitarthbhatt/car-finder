@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FeatureId } from '../data/features'
-import { availability, importanceOf, visibleFeatures } from '../lib/match'
+import { availability, importanceOf, visibleFeatures, type Changes } from '../lib/match'
 import type { Car, Importance, Preferences } from '../lib/types'
 import { ImportancePicker } from './ImportancePicker'
 import { Mark } from './Mark'
@@ -11,12 +11,16 @@ interface Props {
   car: Car
   variant: number
   prefs: Preferences
+  /** Marks the features that changed with the last variant the person picked. */
+  changes: Changes | null
   setImportance: (id: FeatureId, v: Importance) => void
 }
 
-export function FeatureBoard({ car, variant, prefs, setImportance }: Props) {
+export function FeatureBoard({ car, variant, prefs, changes, setImportance }: Props) {
   const [open, setOpen] = useState<FeatureId | null>(null)
   const all = visibleFeatures(prefs).map((f) => ({ ...f, has: availability(car, variant, f.id), level: importanceOf(f, prefs) }))
+  const changeOf = (id: FeatureId) =>
+    changes?.added.some((f) => f.id === id) ? 'Added' : changes?.removed.some((f) => f.id === id) ? 'Removed' : undefined
   const count = all.filter((f) => f.has === 'yes').length
 
   return (
@@ -45,10 +49,11 @@ export function FeatureBoard({ car, variant, prefs, setImportance }: Props) {
               </h3>
               <ul className="features">
                 {items.map((f) => (
-                  <li key={f.id} data-has={f.has} data-open={open === f.id}>
+                  <li key={f.id} data-has={f.has} data-change={changeOf(f.id)} data-open={open === f.id}>
                     <button type="button" aria-expanded={open === f.id} onClick={() => setOpen(open === f.id ? null : f.id)}>
                       <Mark value={f.has} />
                       {f.name}
+                      {changeOf(f.id) && <b className="change-tag">{changeOf(f.id)}</b>}
                     </button>
                     {open === f.id && (
                       <div className="feature-detail">

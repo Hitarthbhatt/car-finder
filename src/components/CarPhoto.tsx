@@ -42,22 +42,22 @@ export function CarPhoto({ car }: { car: Car }) {
         {!photo && !video && <p className="photo-message">No free photo of the current {car.name} yet. Use the link below to see it.</p>}
         {photo?.similar && <b className="similar">Similar car</b>}
       </div>
-      <div className="photo-actions">
+      <figcaption>
         {car.photos.length > 1 && car.photos.map((p, i) => (
           <button key={p.file} type="button" aria-pressed={i === index} onClick={() => setIndex(i)}>{p.label}</button>
         ))}
-        <a href={car.officialUrl} target="_blank" rel="noreferrer">See it on {car.brand}'s website</a>
-      </div>
-      {photo && (
-        <figcaption>
-          {photo.note} Photo: <a href={pageUrl(photo.file)} target="_blank" rel="noreferrer">{photo.by}</a>, {photo.licence}, Wikimedia Commons
-        </figcaption>
-      )}
-      {video && (
-        <figcaption>
-          No free photo of the current {car.name} exists yet, so this is a video. Video: <a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noreferrer">{video.by}</a>, YouTube
-        </figcaption>
-      )}
+        {photo && (
+          <span>
+            {photo.note} Photo: <a href={pageUrl(photo.file)} target="_blank" rel="noreferrer">{photo.by}</a>, {photo.licence}, Wikimedia Commons
+          </span>
+        )}
+        {video && (
+          <span>
+            No free photo of the current {car.name} yet. Video: <a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noreferrer">{video.by}</a>, YouTube
+          </span>
+        )}
+        <a className="official" href={car.officialUrl} target="_blank" rel="noreferrer">See it on {car.brand}'s website</a>
+      </figcaption>
     </figure>
   )
 }

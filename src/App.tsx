@@ -1,15 +1,18 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { CarPhoto, CarThumb } from './components/CarPhoto'
 import { FeatureBoard } from './components/FeatureBoard'
 import { FeatureMenu } from './components/FeatureMenu'
 import { KeyFacts } from './components/KeyFacts'
 import { PricePanel } from './components/PricePanel'
+import { QuickBar } from './components/QuickBar'
 import { SafetyLine, SafetyRating } from './components/SafetyRating'
+import { WhatChanged } from './components/WhatChanged'
 import { CARS } from './data/cars'
 import type { FeatureId } from './data/features'
-import { bestVariant, LEVELS, levelOf, onRoad, scoreOf } from './lib/match'
+import { bestVariant, changesBetween, LEVELS, levelOf, onRoad, scoreOf } from './lib/match'
 import { rupees } from './lib/pricing'
 import type { Importance, Segment } from './lib/types'
+import { usePickedInView } from './lib/usePickedInView'
 import { usePreferences } from './lib/usePreferences'
 
 const SEGMENTS: Record<Segment, { name: string; text: string }> = {
@@ -27,7 +30,7 @@ export function App() {
   const [search, setSearch] = useState('')
   const [brand, setBrand] = useState('')
   const [segment, setSegment] = useState('')
-  const [chosen, setChosen] = useState<{ id: string; variant: number | null }>({ id: CARS[0]!.id, variant: null })
+  const [chosen, setChosen] = useState<{ id: string; variant: number | null; from?: number }>({ id: CARS[0]!.id, variant: null })
   const [menuOpen, setMenuOpen] = useState(false)
   const setImportance = (id: FeatureId, v: Importance) => update({ importance: { ...prefs.importance, [id]: v } })
 
@@ -42,6 +45,16 @@ export function App() {
   const level = levelOf(score)
   const price = onRoad(car, variant, prefs)
   const left = prefs.budget - price
+
+  const variantsRef = useRef<HTMLElement>(null)
+  const detailsRef = useRef<HTMLDivElement>(null)
+  const variantRow = usePickedInView(`${car.id} ${variant}`)
+  const pick = (i: number) => { if (i !== variant) setChosen({ id: car.id, variant: i, from: variant }) }
+  const from = car.id === chosen.id ? chosen.from : undefined
+  const changes = from === undefined ? null : changesBetween(car, from, variant, prefs)
+  const whatChanged = from !== undefined && changes && (
+    <WhatChanged from={car.variants[from]!.name} to={car.variants[variant]!.name} changes={changes} priceChange={price - onRoad(car, from, prefs)} />
+  )
 
   const segments = (Object.keys(SEGMENTS) as Segment[])
     .map((key) => ({
@@ -101,14 +114,14 @@ export function App() {
             </div>
           </section>
 
-          <section aria-labelledby="variants-title">
+          <section aria-labelledby="variants-title" ref={variantsRef}>
             <h2 id="variants-title" className="small-title">Automatic variants</h2>
-            <div className="variants">
+            <div className="variants" ref={variantRow}>
               {car.variants.map((v, i) => {
                 const s = scoreOf(car, i, prefs)
                 const p = onRoad(car, i, prefs)
                 return (
-                  <button key={v.name} type="button" aria-pressed={i === variant} onClick={() => setChosen({ id: car.id, variant: i })}>
+                  <button key={v.name} type="button" aria-pressed={i === variant} onClick={() => pick(i)}>
                     <strong>{v.name}</strong>
                     <span>{rupees(p)} on-road</span>
                     <span className="variant-score"><b className="pill" data-level-color={levelOf(s).id}>{s.has}/{s.of}</b>{p > prefs.budget ? 'Over budget' : i === best ? 'Best for you' : ''}</span>
@@ -116,14 +129,20 @@ export function App() {
                 )
               })}
             </div>
+            <div aria-live="polite">
+              {whatChanged || (car.variants.length > 1 && <p className="changes">Pick another variant to see what it adds and removes.</p>)}
+            </div>
           </section>
 
           <PricePanel car={car} variant={variant} prefs={prefs} update={update} />
         </main>
       </div>
 
-      <KeyFacts car={car} variant={variant} />
-      <FeatureBoard car={car} variant={variant} prefs={prefs} setImportance={setImportance} />
+      <QuickBar key={car.id} car={car} variant={variant} price={price} score={score} changes={changes} pick={pick} start={variantsRef} end={detailsRef}>{whatChanged}</QuickBar>
+      <div ref={detailsRef}>
+        <FeatureBoard car={car} variant={variant} prefs={prefs} changes={changes} setImportance={setImportance} />
+        <KeyFacts car={car} variant={variant} />
+      </div>
 
       <section className="block" aria-labelledby="segments-title">
         <h2 id="segments-title">Cars by segment</h2>

@@ -45,6 +45,28 @@ export function scoreOf(car: Car, variant: number, prefs: Preferences): Score {
   return { has: list.filter((a) => a === 'yes').length, of: list.length, unknown: list.filter((a) => a === 'unknown').length }
 }
 
+export interface Changes {
+  added: AppFeature[]
+  removed: AppFeature[]
+  /** The source did not confirm this feature for one of the two variants, so it is not called added or removed. */
+  unsure: AppFeature[]
+}
+
+const ORDER: Importance[] = ['important', 'good', 'not']
+
+/** What you gain and lose when you go from one variant to another, most important features first. */
+export function changesBetween(car: Car, from: number, to: number, prefs: Preferences): Changes {
+  const changes: Changes = { added: [], removed: [], unsure: [] }
+  const list = visibleFeatures(prefs).sort((a, b) => ORDER.indexOf(importanceOf(a, prefs)) - ORDER.indexOf(importanceOf(b, prefs)))
+  for (const f of list) {
+    const [before, after] = [availability(car, from, f.id), availability(car, to, f.id)]
+    if (before === after) continue
+    if (before === 'unknown' || after === 'unknown') changes.unsure.push(f)
+    else changes[after === 'yes' ? 'added' : 'removed'].push(f)
+  }
+  return changes
+}
+
 export const onRoad = (car: Car, variant: number, prefs: Preferences) => priceOf(car, car.variants[variant]!, prefs).onRoad
 
 export const levelOf = (s: Score) => LEVELS.find((l) => s.has * 100 >= l.from * s.of)!
