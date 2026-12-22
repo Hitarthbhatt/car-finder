@@ -3,7 +3,17 @@ import { priceOf } from './pricing'
 import type { Availability, Car, Importance, Preferences } from './types'
 
 export type AppFeature = (typeof FEATURES)[number]
-export type Fit = 'good' | 'half' | 'over'
+
+/**
+ * Colour steps for a score, best first. `from` is the lowest share of features, in percent.
+ * A share works for any number of features, so 2 of 3 and 10 of 15 get the same colour. Price plays no part.
+ */
+export const LEVELS = [
+  { id: 'green', from: 80, verdict: 'Yes, it fits you' },
+  { id: 'yellow', from: 60, verdict: 'Mostly fits you' },
+  { id: 'orange', from: 40, verdict: 'Only a partial fit' },
+  { id: 'red', from: 0, verdict: 'Not the one for you' },
+] as const
 
 const LETTER: Record<string, Availability> = { y: 'yes', n: 'no', '?': 'unknown' }
 
@@ -37,11 +47,7 @@ export function scoreOf(car: Car, variant: number, prefs: Preferences): Score {
 
 export const onRoad = (car: Car, variant: number, prefs: Preferences) => priceOf(car, car.variants[variant]!, prefs).onRoad
 
-export function fitOf(car: Car, variant: number, prefs: Preferences): Fit {
-  if (onRoad(car, variant, prefs) > prefs.budget) return 'over'
-  const s = scoreOf(car, variant, prefs)
-  return s.has / s.of >= 0.75 ? 'good' : 'half'
-}
+export const levelOf = (s: Score) => LEVELS.find((l) => s.has * 100 >= l.from * s.of)!
 
 /** Highest score within budget, cheapest first on a tie. Cheapest variant when none fits the budget. */
 export function bestVariant(car: Car, prefs: Preferences): number {

@@ -7,7 +7,7 @@ import { PricePanel } from './components/PricePanel'
 import { SafetyLine, SafetyRating } from './components/SafetyRating'
 import { CARS } from './data/cars'
 import type { FeatureId } from './data/features'
-import { bestVariant, fitOf, onRoad, scoreOf } from './lib/match'
+import { bestVariant, LEVELS, levelOf, onRoad, scoreOf } from './lib/match'
 import { rupees } from './lib/pricing'
 import type { Importance, Segment } from './lib/types'
 import { usePreferences } from './lib/usePreferences'
@@ -38,13 +38,10 @@ export function App() {
   const car = matches.find((c) => c.id === chosen.id) ?? matches[0] ?? CARS.find((c) => c.id === chosen.id)!
   const best = bestVariant(car, prefs)
   const variant = car.id === chosen.id && chosen.variant !== null ? chosen.variant : best
-  const fit = fitOf(car, variant, prefs)
   const score = scoreOf(car, variant, prefs)
+  const level = levelOf(score)
   const price = onRoad(car, variant, prefs)
   const left = prefs.budget - price
-
-  const verdict =
-    fit === 'over' ? 'Over your budget' : fit === 'good' ? 'Yes, it fits you' : score.has / score.of >= 0.5 ? 'Only a partial fit' : 'Not the one for you'
 
   const segments = (Object.keys(SEGMENTS) as Segment[])
     .map((key) => ({
@@ -53,15 +50,15 @@ export function App() {
         .filter((c) => c.segment === key)
         .map((c) => {
           const v = c === car ? variant : bestVariant(c, prefs)
-          return { car: c, variant: v, price: onRoad(c, v, prefs), score: scoreOf(c, v, prefs), fit: fitOf(c, v, prefs) }
+          return { car: c, variant: v, price: onRoad(c, v, prefs), score: scoreOf(c, v, prefs), over: onRoad(c, v, prefs) > prefs.budget }
         })
-        .sort((a, b) => Number(a.fit === 'over') - Number(b.fit === 'over') || b.score.has - a.score.has || a.price - b.price),
+        .sort((a, b) => Number(a.over) - Number(b.over) || b.score.has - a.score.has || a.price - b.price),
     }))
     .filter((s) => s.cars.length)
 
   return (
     <>
-      <div className="top" data-fit={fit}>
+      <div className="top" data-level-color={level.id}>
         <header className="filters">
           <input type="search" aria-label="Search car or company" placeholder="Search car or company" value={search} onChange={(e) => setSearch(e.target.value)} />
           <select aria-label="Company" value={brand} onChange={(e) => setBrand(e.target.value)}>
@@ -88,8 +85,8 @@ export function App() {
               <p className="brand">{car.brand}</p>
               <h1>{car.name}</h1>
               <p>{car.variants[variant]!.name}, {car.variants[variant]!.engine}<br />{SEGMENTS[car.segment].name}, automatic</p>
-              <p className="verdict" aria-live="polite">
-                <strong>{verdict}</strong>
+              <p className="verdict" data-over={left < 0} aria-live="polite">
+                <strong>{left < 0 ? 'Over your budget' : level.verdict}</strong>
                 {left < 0 ? `This variant costs ${rupees(-left)} more than you have.` : `It leaves ${rupees(left)} of your ₹${prefs.budget} L budget.`}
               </p>
             </div>
@@ -114,7 +111,7 @@ export function App() {
                   <button key={v.name} type="button" aria-pressed={i === variant} onClick={() => setChosen({ id: car.id, variant: i })}>
                     <strong>{v.name}</strong>
                     <span>{rupees(p)} on-road</span>
-                    <b>{s.has}/{s.of}{p > prefs.budget ? ', over budget' : i === best ? ', best for you' : ''}</b>
+                    <span className="variant-score"><b className="pill" data-level-color={levelOf(s).id}>{s.has}/{s.of}</b>{p > prefs.budget ? 'Over budget' : i === best ? 'Best for you' : ''}</span>
                   </button>
                 )
               })}
@@ -130,6 +127,15 @@ export function App() {
 
       <section className="block" aria-labelledby="segments-title">
         <h2 id="segments-title">Cars by segment</h2>
+        <ul className="key" aria-label="What the colours mean">
+          {LEVELS.map((l, i) => (
+            <li key={l.id}>
+              <i data-level-color={l.id} />
+              {l.from ? `${l.from}% or more` : `Under ${LEVELS[i - 1]!.from}%`}
+            </li>
+          ))}
+          <li>of the {prefs.ticked.length ? 'features you ticked' : 'important features'}</li>
+        </ul>
         <div className="segments">
           {segments.map(({ key, cars }) => (
             <div key={key} data-segment={key}>
@@ -137,11 +143,11 @@ export function App() {
               <p>{SEGMENTS[key].text}</p>
               <div className="cards">
                 {cars.map((c) => (
-                  <button key={c.car.id} type="button" className="card" data-fit={c.fit} aria-pressed={c.car === car} onClick={() => { setChosen({ id: c.car.id, variant: null }); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }}>
+                  <button key={c.car.id} type="button" className="card" data-level-color={levelOf(c.score).id} aria-pressed={c.car === car} onClick={() => { setChosen({ id: c.car.id, variant: null }); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }}>
                     <CarThumb car={c.car} />
-                    <span className="card-title"><strong>{c.car.name}</strong><b>{c.score.has}/{c.score.of}</b></span>
+                    <span className="card-title"><strong>{c.car.name}</strong><b className="pill">{c.score.has}/{c.score.of}</b></span>
                     <span>{c.car.variants[c.variant]!.name}</span>
-                    <span>{c.fit === 'over' ? `${rupees(c.price - prefs.budget)} over budget` : `${rupees(c.price)} on-road`}</span>
+                    <span className={c.over ? 'over' : undefined}>{c.over ? `${rupees(c.price - prefs.budget)} over budget` : `${rupees(c.price)} on-road`}</span>
                     <SafetyLine car={c.car} />
                   </button>
                 ))}

@@ -5,7 +5,7 @@ import { SAFETY } from '../data/safety'
 import { SPECS } from '../data/specs'
 import { FEATURES } from '../data/features'
 import { factsOf } from './facts'
-import { availability, bestVariant, fitOf, scoreOf, visibleFeatures } from './match'
+import { availability, bestVariant, levelOf, scoreOf, visibleFeatures } from './match'
 import { bhTax, priceOf, rupees, stateTax } from './pricing'
 import type { Preferences } from './types'
 import { DEFAULTS, readPreferences } from './usePreferences'
@@ -193,7 +193,19 @@ describe('matching', () => {
   })
   it('falls back to the cheapest variant when nothing fits the budget', () => {
     expect(bestVariant(s, prefs({ budget: 10 }))).toBe(0)
-    expect(fitOf(s, 0, prefs({ budget: 10 }))).toBe('over')
+  })
+})
+
+describe('score colours', () => {
+  const color = (has: number, of: number) => levelOf({ has, of, unknown: 0 }).id
+  it('step from green to red', () => {
+    expect([14, 12, 11, 9, 8, 6, 5, 0].map((n) => color(n, 14))).toEqual(['green', 'green', 'yellow', 'yellow', 'orange', 'orange', 'red', 'red'])
+  })
+  it('depend on the share, not on how many features are counted', () => {
+    for (const of of [5, 10, 15, 20, 45]) {
+      expect([1, 0.8, 0.6, 0.4, 0.2].map((share) => color(Math.round(share * of), of)), `${of}`).toEqual(['green', 'green', 'yellow', 'orange', 'red'])
+    }
+    expect([3, 2, 1, 0].map((n) => color(n, 3))).toEqual(['green', 'yellow', 'red', 'red'])
   })
 })
 
