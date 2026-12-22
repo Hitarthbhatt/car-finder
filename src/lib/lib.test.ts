@@ -30,7 +30,7 @@ describe('car data', () => {
     expect(has('victoris', 'ZXi+', 'pano')).toBe('no')
     expect(has('victoris', 'ZXi (O)', 'pano')).toBe('yes')
     expect(has('brezza', 'VXi', 'cam')).toBe('no')
-    expect(has('xuv', 'AX5', 'cruise')).toBe('no')
+    expect(has('xuv', 'AX5', 'cruise')).toBe('yes')
     expect(has('creta', 'King', 'tpms')).toBe('yes')
     expect(has('victoris', 'VXi', 'adas')).toBe('no')
     expect(has('kylaq', 'Classic+', 'sun')).toBe('yes')
@@ -47,6 +47,21 @@ describe('car data', () => {
     expect(has('altroz', 'Pure', 'sun')).toBe('no')
     expect(has('amaze', 'V', 'cam')).toBe('no')
     expect(has('comet', 'Excite', 'air')).toBe('no')
+  })
+  it('matches the company brochures where the car sites disagreed', () => {
+    expect(has('sierra', 'Adventure+ L', 'blind')).toBe('yes')
+    expect(has('victoris', 'VXi', 'fold')).toBe('yes')
+    expect(has('victoris', 'ZXi+', 'fold')).toBe('yes')
+    expect(has('duster', 'Hybrid Techno', 'alloy')).toBe('no')
+    expect(has('duster', 'Hybrid Emotion', 'alloy')).toBe('yes')
+    expect(has('thar-roxx', 'Star Edition AT 4x2', 'pano')).toBe('yes')
+    expect(has('elevate', 'VX', 'leather')).toBe('no')
+    expect(has('virtus', 'Highline Plus', 'sun')).toBe('yes')
+    expect(has('virtus', 'GT Line', 'pseat')).toBe('no')
+    expect(has('xuv-7xo', 'AX5', 'alloy')).toBe('no')
+    expect(has('zs-ev', 'Exclusive Plus', 'c360')).toBe('yes')
+    expect(has('triber', 'Emotion', 'cruise')).toBe('unknown')
+    expect(car('xuv400').variants.map((v) => v.engine.match(/\d+ km/)![0])).toEqual(['375 km', '375 km', '456 km'])
   })
 })
 
@@ -132,11 +147,11 @@ describe('pricing', () => {
   const s = car('sierra')
   const pure = s.variants[0]!
   it('adds up the Delhi on-road price', () => {
-    // 14.49 + 10% tax + 4.2% insurance + 0.15
-    expect(priceOf(s, pure, prefs()).onRoad).toBe(16.7)
+    // 14.59 + 10% tax + 4.2% insurance + 0.15
+    expect(priceOf(s, pure, prefs()).onRoad).toBe(16.81)
   })
   it.each([['Delhi', 10], ['Haryana', 8], ['Maharashtra', 12], ['Uttar Pradesh', 11]])('%s charges %i%% on this car', (state, percent) => {
-    expect(stateTax(s, pure, state)).toBeCloseTo((14.49 * percent) / 100)
+    expect(stateTax(s, pure, state)).toBeCloseTo((14.59 * percent) / 100)
   })
   it('matches Autocar India road tax in Karnataka and Telangana', () => {
     // Creta EX (O): their figure includes a 1,000 rupee fee in Karnataka, which the app counts under other fees.
@@ -165,7 +180,7 @@ describe('pricing', () => {
     expect(stateTax(n, n.variants[0]!, 'Delhi')).toBeCloseTo(n.variants[0]!.exShowroom * 0.07)
   })
   it('works out BH tax on the price before GST', () => {
-    expect(bhTax(s, pure)).toBeCloseTo((((14.49 / 1.4) * 0.1 * 1.25) / 15) * 2)
+    expect(bhTax(s, pure)).toBeCloseTo((((14.59 / 1.4) * 0.1 * 1.25) / 15) * 2)
     const n = car('nexon')
     expect(bhTax(n, n.variants[0]!)).toBeCloseTo((((n.variants[0]!.exShowroom / 1.18) * 0.08 * 1.25) / 15) * 2)
   })

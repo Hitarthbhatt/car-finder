@@ -4,6 +4,7 @@ import type { CarDriving } from '../lib/types'
  * How each variant drives, in the same order as `variants` in the car lists.
  * RPM, brakes, turning radius and suspension: Autocar India's spec page for each variant, read on 22 Dec 2026.
  * Driven wheels and traction control: Autocar India, with gaps filled and conflicts settled from CarWale.
+ * Compared with CarWale, CarDekho and the company brochures on 23 Dec 2026.
  * One value means every variant is the same. null and "?" mean the pages did not say, or did not agree.
  */
 export const DRIVING: Record<string, CarDriving> = {
@@ -48,7 +49,7 @@ export const DRIVING: Record<string, CarDriving> = {
     traction: "yyyyyyyyyyyyyyyyy",
   },
   "elevate": {
-    powerRpm: "6000",
+    powerRpm: "6600",
     torqueRpm: "4300",
     wheels: "front",
     frontBrakes: "disc",
@@ -99,7 +100,7 @@ export const DRIVING: Record<string, CarDriving> = {
   },
   "basalt": {
     powerRpm: "5500",
-    torqueRpm: "1750",
+    torqueRpm: ["1750", "1750-2500", "1750"],
     wheels: "front",
     frontBrakes: ["disc", null, "disc"],
     rearBrakes: ["drum", null, "drum"],
@@ -192,7 +193,7 @@ export const DRIVING: Record<string, CarDriving> = {
     torqueRpm: "1500-4000",
     wheels: "front",
     frontBrakes: "disc",
-    rearBrakes: ["drum", "disc", "drum", "disc", "drum", "disc", "disc"],
+    rearBrakes: ["drum", "disc", "drum", "disc", "disc", "disc", "disc"],
     turning: null,
     suspension: "beam",
     traction: "yyyyyyy",
@@ -402,7 +403,7 @@ export const DRIVING: Record<string, CarDriving> = {
     torqueRpm: null,
     wheels: "rear",
     frontBrakes: "disc",
-    rearBrakes: "drum",
+    rearBrakes: ["drum", "drum", "drum", "disc", "disc"],
     turning: 4.2,
     suspension: "independent",
     traction: "nnnnn",
@@ -479,7 +480,7 @@ export const DRIVING: Record<string, CarDriving> = {
   },
   "kiger": {
     powerRpm: ["6250", "6250", "5000", "5000"],
-    torqueRpm: ["3400-3600", "3400-3600", "2800-3600", "2800-3600"],
+    torqueRpm: ["3400-3600", "3400-3600", "2200-4400", "2200-4400"],
     wheels: "front",
     frontBrakes: "disc",
     rearBrakes: "drum",
@@ -489,10 +490,10 @@ export const DRIVING: Record<string, CarDriving> = {
   },
   "kushaq": {
     powerRpm: ["5000-5500", "5000-5500", "5000-5500", "5000-6000", "5000-5500", "5000-5500", "5000-6000", "5000-6000"],
-    torqueRpm: ["1750-4500", "1750-4500", "1750-4500", "1600-3500", "1750-4500", "1750-4500", "1600-3500", "1600-3500"],
+    torqueRpm: ["1750-4000", "1750-4000", "1750-4000", "1600-3500", "1750-4000", "1750-4000", "1600-3500", "1600-3500"],
     wheels: "front",
     frontBrakes: "disc",
-    rearBrakes: "disc",
+    rearBrakes: ["drum", "drum", "drum", "disc", "drum", "drum", "disc", "disc"],
     turning: null,
     suspension: "beam",
     traction: "yyyyyyyy",
@@ -649,7 +650,7 @@ export const DRIVING: Record<string, CarDriving> = {
   },
   "rumion": {
     powerRpm: "6000",
-    torqueRpm: "4400",
+    torqueRpm: "4300",
     wheels: "front",
     frontBrakes: "disc",
     rearBrakes: "drum",
