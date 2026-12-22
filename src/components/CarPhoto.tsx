@@ -1,0 +1,51 @@
+import { useState } from 'react'
+import type { Car, Photo } from '../lib/types'
+
+const fileUrl = (file: string, width: number) =>
+  `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=${width}`
+const pageUrl = (file: string) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replaceAll(' ', '_'))}`
+
+/** Photo loaded live from Wikimedia Commons. Nothing is stored in this project. */
+function LivePhoto({ photo, alt, width }: { photo: Photo; alt: string; width: number }) {
+  const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading')
+  if (state === 'failed') return <p className="photo-message">The photo did not load. Check your internet connection.</p>
+  return (
+    <>
+      {state === 'loading' && <p className="photo-message">Loading photo</p>}
+      <img src={fileUrl(photo.file, width)} alt={alt} referrerPolicy="no-referrer" data-ready={state === 'ready'} onLoad={() => setState('ready')} onError={() => setState('failed')} />
+    </>
+  )
+}
+
+export function CarThumb({ car }: { car: Car }) {
+  const [failed, setFailed] = useState(false)
+  const photo = car.photos[0]
+  return (
+    <span className="thumb">
+      {photo && !failed && <img src={fileUrl(photo.file, 330)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} />}
+    </span>
+  )
+}
+
+export function CarPhoto({ car }: { car: Car }) {
+  const [index, setIndex] = useState(0)
+  const photo = car.photos[index] ?? car.photos[0]
+  return (
+    <figure className="photo">
+      <div className="photo-frame">
+        {photo ? <LivePhoto key={photo.file} photo={photo} alt={`${car.brand} ${car.name}, ${photo.label}`} width={photo.width} /> : <p className="photo-message">No photo yet. Open the official page to see this car.</p>}
+      </div>
+      <div className="photo-actions">
+        {car.photos.length > 1 && car.photos.map((p, i) => (
+          <button key={p.file} type="button" aria-pressed={i === index} onClick={() => setIndex(i)}>{p.label}</button>
+        ))}
+        <a href={car.officialUrl} target="_blank" rel="noreferrer">See it on {car.brand}'s website</a>
+      </div>
+      {photo && (
+        <figcaption>
+          {photo.note} Photo: <a href={pageUrl(photo.file)} target="_blank" rel="noreferrer">{photo.by}</a>, {photo.licence}, Wikimedia Commons
+        </figcaption>
+      )}
+    </figure>
+  )
+}

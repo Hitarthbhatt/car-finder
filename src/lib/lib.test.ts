@@ -1,0 +1,167 @@
+import { describe, expect, it } from 'vitest'
+import { CARS } from '../data/cars'
+import { MORE_CARS } from '../data/moreCars'
+import { FEATURES } from '../data/features'
+import { availability, bestVariant, fitOf, scoreOf, visibleFeatures } from './match'
+import { bhTax, priceOf, rupees, stateTax } from './pricing'
+import type { Preferences } from './types'
+import { DEFAULTS, readPreferences } from './usePreferences'
+
+const car = (id: string) => CARS.find((c) => c.id === id)!
+const at = (id: string, name: string) => car(id).variants.findIndex((v) => v.name === name)
+const has = (id: string, name: string, f: (typeof FEATURES)[number]['id']) => availability(car(id), at(id, name), f)
+const prefs = (p: Partial<Preferences> = {}): Preferences => ({ ...DEFAULTS, ...p })
+
+describe('car data', () => {
+  it.each(CARS.map((c) => [c.name, c] as const))('%s has one valid mark per variant for every feature', (_, c) => {
+    expect(Object.keys(c.features).sort()).toEqual(FEATURES.map((f) => f.id).sort())
+    for (const marks of Object.values(c.features)) expect(marks).toMatch(new RegExp(`^[yn?]{${c.variants.length}}$`))
+  })
+  it('matches facts checked in the sources', () => {
+    expect(has('seltos', 'GTX', 'adas')).toBe('no')
+    expect(has('seltos', 'GTX (A)', 'adas')).toBe('yes')
+    expect(has('victoris', 'ZXi+', 'pano')).toBe('no')
+    expect(has('victoris', 'ZXi (O)', 'pano')).toBe('yes')
+    expect(has('brezza', 'VXi', 'cam')).toBe('no')
+    expect(has('xuv', 'AX5', 'cruise')).toBe('no')
+    expect(has('creta', 'King', 'tpms')).toBe('yes')
+    expect(has('victoris', 'VXi', 'adas')).toBe('no')
+    expect(has('kylaq', 'Classic+', 'sun')).toBe('yes')
+    expect(has('kylaq', 'Classic+', 'touch')).toBe('no')
+    expect(has('taigun', 'Highline 1.0 TSI AT', 'sun')).toBe('no')
+    expect(has('glanza', 'S', 'cam')).toBe('no')
+    expect(has('magnite', 'Tekna AMT', 'c360')).toBe('yes')
+    expect(has('gravite', 'N-Connecta', 'cruise')).toBe('no')
+    expect(has('swift', 'ZXi', 'cruise')).toBe('no')
+    expect(has('swift', 'ZXi+', 'cruise')).toBe('yes')
+    expect(has('dzire', 'VXi', 'rac')).toBe('yes')
+    expect(has('exter', 'HX4+', 'sun')).toBe('yes')
+    expect(has('punch', 'Adventure', 'c360')).toBe('yes')
+    expect(has('altroz', 'Pure', 'sun')).toBe('no')
+    expect(has('amaze', 'V', 'cam')).toBe('no')
+    expect(has('comet', 'Excite', 'air')).toBe('no')
+  })
+})
+
+describe('car list', () => {
+  it('has unique car ids, and unique variant names inside each car', () => {
+    expect(new Set(CARS.map((c) => c.id)).size).toBe(CARS.length)
+    for (const c of CARS) expect(new Set(c.variants.map((v) => v.name)).size, c.name).toBe(c.variants.length)
+  })
+  it('never contradicts itself', () => {
+    for (const c of CARS)
+      c.variants.forEach((v, i) => {
+        const yes = (f: (typeof FEATURES)[number]['id']) => c.features[f][i] === 'y'
+        if (yes('pano')) expect(yes('sun'), `${c.name} ${v.name}`).toBe(true)
+        if (yes('c360')) expect(yes('cam'), `${c.name} ${v.name}`).toBe(true)
+        if (yes('dual')) expect(yes('clim'), `${c.name} ${v.name}`).toBe(true)
+      })
+  })
+  it('lists variants from cheapest to costliest, with prices that make sense', () => {
+    for (const c of CARS) for (const v of c.variants) expect(v.exShowroom, `${c.name} ${v.name}`).toBeGreaterThan(6.5)
+    for (const c of MORE_CARS) expect(c.variants.map((v) => v.exShowroom), c.name).toEqual(c.variants.map((v) => v.exShowroom).sort((a, b) => a - b))
+  })
+  it('has no diesel', () => {
+    for (const c of CARS) for (const v of c.variants) expect(`${v.name} ${v.engine}`).not.toMatch(/diesel/i)
+  })
+})
+
+describe('pricing', () => {
+  const s = car('sierra')
+  const pure = s.variants[0]!
+  it('adds up the Delhi on-road price', () => {
+    // 14.49 + 10% tax + 4.2% insurance + 0.15
+    expect(priceOf(s, pure, prefs()).onRoad).toBe(16.7)
+  })
+  it.each([['Delhi', 10], ['Haryana', 8], ['Maharashtra', 12], ['Uttar Pradesh', 11]])('%s charges %i%% on this car', (state, percent) => {
+    expect(stateTax(s, pure, state)).toBeCloseTo((14.49 * percent) / 100)
+  })
+  it('matches Autocar India road tax in Karnataka and Telangana', () => {
+    // Creta EX (O): their figure includes a 1,000 rupee fee in Karnataka, which the app counts under other fees.
+    const c = car('creta')
+    const v = c.variants[at('creta', 'EX (O)')]!
+    expect(stateTax(c, v, 'Karnataka')).toBeCloseTo(v.exShowroom * 0.1887)
+    expect(stateTax(c, v, 'Telangana')).toBeCloseTo(v.exShowroom * 0.18 + 0.05)
+  })
+  it('matches CarDekho Jaipur road tax in Rajasthan', () => {
+    const tax = (exShowroom: number, engine: string) => Math.round(stateTax(car('creta'), { name: '', exShowroom, engine }, 'Rajasthan') * 100000)
+    expect(tax(10.957, '1.5 petrol, MT')).toBe(125766)
+    expect(tax(12.117, '1.5 petrol, MT')).toBe(138816)
+    expect(tax(12.82, '1.5 petrol, MT')).toBe(146725)
+    // Up to 1200 cc the rate is 9%.
+    expect(tax(10, '1.2 turbo petrol, AT')).toBe(103750)
+  })
+  it('charges no road tax on electric cars in Rajasthan', () => {
+    const c = car('nexon-ev')
+    expect(stateTax(c, c.variants[0]!, 'Rajasthan')).toBe(0)
+  })
+  it('can read the engine size of every petrol car', () => {
+    for (const c of CARS) if (!c.electric) for (const v of c.variants) expect(parseFloat(v.engine), `${c.name} ${v.name}`).toBeGreaterThan(0.9)
+  })
+  it('uses the lower Delhi rate up to 10 lakh', () => {
+    const n = car('nexon')
+    expect(stateTax(n, n.variants[0]!, 'Delhi')).toBeCloseTo(n.variants[0]!.exShowroom * 0.07)
+  })
+  it('works out BH tax on the price before GST', () => {
+    expect(bhTax(s, pure)).toBeCloseTo((((14.49 / 1.4) * 0.1 * 1.25) / 15) * 2)
+    const n = car('nexon')
+    expect(bhTax(n, n.variants[0]!)).toBeCloseTo((((n.variants[0]!.exShowroom / 1.18) * 0.08 * 1.25) / 15) * 2)
+  })
+  it('charges electric cars less', () => {
+    const w = car('windsor')
+    const excite = w.variants[0]!
+    expect(stateTax(w, excite, 'Delhi')).toBe(0)
+    expect(stateTax(w, excite, 'Gujarat')).toBeCloseTo(14.85 / 1.05 / 100)
+    // Autocar India shows a BH tax of 18,855 rupees for this variant.
+    expect(bhTax(w, excite)).toBeCloseTo(0.18855, 3)
+  })
+  it('writes rupees clearly', () => {
+    expect(rupees(14.49)).toBe('₹14.49 L')
+    expect(rupees(0.6086)).toBe('₹60,900')
+  })
+})
+
+describe('matching', () => {
+  const s = car('sierra')
+  it('scores important features by default', () => expect(scoreOf(s, 0, prefs())).toEqual({ has: 10, of: 14, unknown: 2 }))
+  it('shows all 40 features until something is ticked', () => {
+    expect(visibleFeatures(prefs())).toHaveLength(40)
+    expect(visibleFeatures(prefs({ ticked: ['sun', 'cam'] })).map((f) => f.id)).toEqual(['cam', 'sun'])
+  })
+  it('scores only ticked features, whatever their importance', () => expect(scoreOf(s, 0, prefs({ ticked: ['sun', 'cam'] }))).toEqual({ has: 1, of: 2, unknown: 0 }))
+  it('never divides by zero when nothing is important', () => {
+    const importance = Object.fromEntries(FEATURES.map((f) => [f.id, 'not' as const]))
+    expect(scoreOf(s, 0, prefs({ importance })).of).toBe(40)
+  })
+  it('does not count unconfirmed features as available', () => {
+    const only = prefs({ ticked: FEATURES.filter((f) => s.features[f.id][0] === '?').map((f) => f.id) })
+    expect(only.ticked.length).toBeGreaterThan(0)
+    expect(scoreOf(s, 0, only)).toEqual({ has: 0, of: only.ticked.length, unknown: only.ticked.length })
+  })
+  it.each([15, 17, 19, 22])('picks the best variant inside a budget of %i lakh', (budget) => {
+    const p = prefs({ budget })
+    for (const c of CARS) {
+      const price = (i: number) => priceOf(c, c.variants[i]!, p).onRoad
+      const inside = c.variants.map((_, i) => i).filter((i) => price(i) <= budget)
+      if (!inside.length) continue
+      const best = bestVariant(c, p)
+      const top = Math.max(...inside.map((i) => scoreOf(c, i, p).has))
+      expect(inside, c.name).toContain(best)
+      expect(scoreOf(c, best, p).has, c.name).toBe(top)
+      expect(price(best), c.name).toBe(Math.min(...inside.filter((i) => scoreOf(c, i, p).has === top).map(price)))
+    }
+  })
+  it('falls back to the cheapest variant when nothing fits the budget', () => {
+    expect(bestVariant(s, prefs({ budget: 10 }))).toBe(0)
+    expect(fitOf(s, 0, prefs({ budget: 10 }))).toBe('over')
+  })
+})
+
+describe('saved choices', () => {
+  it('survives missing, broken or outdated data', () => {
+    expect(readPreferences(null)).toEqual(DEFAULTS)
+    expect(readPreferences('not json')).toEqual(DEFAULTS)
+    expect(readPreferences('null')).toEqual(DEFAULTS)
+    expect(readPreferences('{"ticked":["cam","gone"],"importance":{"gone":"not","cam":"good","sun":"x"},"budget":999,"state":"Goa"}')).toEqual({ ...DEFAULTS, ticked: ['cam'], importance: { cam: 'good' } })
+  })
+})

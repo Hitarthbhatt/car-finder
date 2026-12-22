@@ -1,0 +1,158 @@
+import { useState } from 'react'
+import { CarPhoto, CarThumb } from './components/CarPhoto'
+import { FeatureBoard } from './components/FeatureBoard'
+import { FeatureMenu } from './components/FeatureMenu'
+import { PricePanel } from './components/PricePanel'
+import { CARS } from './data/cars'
+import type { FeatureId } from './data/features'
+import { bestVariant, fitOf, onRoad, scoreOf } from './lib/match'
+import { rupees } from './lib/pricing'
+import type { Importance, Segment } from './lib/types'
+import { usePreferences } from './lib/usePreferences'
+
+const SEGMENTS: Record<Segment, { name: string; text: string }> = {
+  hatchback: { name: 'Hatchback', text: 'Small and low. Easy to drive and park in the city.' },
+  compact: { name: 'Compact SUV', text: 'Under 4 metres long. Easier to park.' },
+  midsize: { name: 'Mid-size SUV', text: 'Over 4 metres long. More space inside.' },
+  large: { name: 'Large SUV', text: 'About 4.6 metres or longer. Most space and road presence.' },
+  sedan: { name: 'Sedan', text: 'Lower car with a separate boot.' },
+  family: { name: 'Family car, 6 to 8 seats', text: 'Three rows of seats for a big family.' },
+}
+const BRANDS = [...new Set(CARS.map((c) => c.brand))].sort()
+
+export function App() {
+  const [prefs, update] = usePreferences()
+  const [search, setSearch] = useState('')
+  const [brand, setBrand] = useState('')
+  const [segment, setSegment] = useState('')
+  const [chosen, setChosen] = useState<{ id: string; variant: number | null }>({ id: CARS[0]!.id, variant: null })
+  const [menuOpen, setMenuOpen] = useState(false)
+  const setImportance = (id: FeatureId, v: Importance) => update({ importance: { ...prefs.importance, [id]: v } })
+
+  const query = search.trim().toLowerCase()
+  const matches = CARS.filter(
+    (c) => (!brand || c.brand === brand) && (!segment || c.segment === segment) && `${c.brand} ${c.name}`.toLowerCase().includes(query),
+  )
+  const car = matches.find((c) => c.id === chosen.id) ?? matches[0] ?? CARS.find((c) => c.id === chosen.id)!
+  const best = bestVariant(car, prefs)
+  const variant = car.id === chosen.id && chosen.variant !== null ? chosen.variant : best
+  const fit = fitOf(car, variant, prefs)
+  const score = scoreOf(car, variant, prefs)
+  const price = onRoad(car, variant, prefs)
+  const left = prefs.budget - price
+
+  const verdict =
+    fit === 'over' ? 'Over your budget' : fit === 'good' ? 'Yes, it fits you' : score.has / score.of >= 0.5 ? 'Only a partial fit' : 'Not the one for you'
+
+  const segments = (Object.keys(SEGMENTS) as Segment[])
+    .map((key) => ({
+      key,
+      cars: matches
+        .filter((c) => c.segment === key)
+        .map((c) => {
+          const v = c === car ? variant : bestVariant(c, prefs)
+          return { car: c, variant: v, price: onRoad(c, v, prefs), score: scoreOf(c, v, prefs), fit: fitOf(c, v, prefs) }
+        })
+        .sort((a, b) => Number(a.fit === 'over') - Number(b.fit === 'over') || b.score.has - a.score.has || a.price - b.price),
+    }))
+    .filter((s) => s.cars.length)
+
+  return (
+    <>
+      <div className="top" data-fit={fit}>
+        <header className="filters">
+          <input type="search" aria-label="Search car or company" placeholder="Search car or company" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <select aria-label="Company" value={brand} onChange={(e) => setBrand(e.target.value)}>
+            <option value="">All companies</option>
+            {BRANDS.map((b) => <option key={b}>{b}</option>)}
+          </select>
+          <select aria-label="Segment" value={segment} onChange={(e) => setSegment(e.target.value)}>
+            <option value="">All segments</option>
+            {Object.entries(SEGMENTS).map(([key, s]) => <option key={key} value={key}>{s.name}</option>)}
+          </select>
+          <label className="budget">
+            <span>My budget</span>
+            <input type="range" min="8" max="26" step="0.5" value={prefs.budget} onChange={(e) => update({ budget: Number(e.target.value) })} />
+            <strong>₹{prefs.budget} L</strong>
+          </label>
+          <button type="button" className="primary" aria-haspopup="dialog" onClick={() => setMenuOpen(true)}>
+            Choose features{prefs.ticked.length > 0 && ` (${prefs.ticked.length})`}
+          </button>
+        </header>
+
+        <main>
+          <section className="hero" aria-label="Selected car">
+            <div className="hero-text">
+              <p className="brand">{car.brand}</p>
+              <h1>{car.name}</h1>
+              <p>{car.variants[variant]!.name}, {car.variants[variant]!.engine}<br />{SEGMENTS[car.segment].name}, automatic</p>
+              <p className="verdict" aria-live="polite">
+                <strong>{verdict}</strong>
+                {left < 0 ? `This variant costs ${rupees(-left)} more than you have.` : `It leaves ${rupees(left)} of your ₹${prefs.budget} L budget.`}
+              </p>
+            </div>
+            <CarPhoto key={car.id} car={car} />
+            <div className="hero-score">
+              <p className="score" aria-hidden="true">{score.has}<span>/{score.of}</span></p>
+              <p>
+                It has {score.has} of the {score.of} {prefs.ticked.length ? 'features you ticked' : 'important features'}.
+                {score.unknown > 0 && ` ${score.unknown} more not confirmed.`}
+              </p>
+            </div>
+          </section>
+
+          <section aria-labelledby="variants-title">
+            <h2 id="variants-title" className="small-title">Automatic variants</h2>
+            <div className="variants">
+              {car.variants.map((v, i) => {
+                const s = scoreOf(car, i, prefs)
+                const p = onRoad(car, i, prefs)
+                return (
+                  <button key={v.name} type="button" aria-pressed={i === variant} onClick={() => setChosen({ id: car.id, variant: i })}>
+                    <strong>{v.name}</strong>
+                    <span>{rupees(p)} on-road</span>
+                    <b>{s.has}/{s.of}{p > prefs.budget ? ', over budget' : i === best ? ', best for you' : ''}</b>
+                  </button>
+                )
+              })}
+            </div>
+          </section>
+
+          <PricePanel car={car} variant={variant} prefs={prefs} update={update} />
+        </main>
+      </div>
+
+      <FeatureBoard car={car} variant={variant} prefs={prefs} setImportance={setImportance} />
+
+      <section className="block" aria-labelledby="segments-title">
+        <h2 id="segments-title">Cars by segment</h2>
+        <div className="segments">
+          {segments.map(({ key, cars }) => (
+            <div key={key} data-segment={key}>
+              <h3>{SEGMENTS[key].name}</h3>
+              <p>{SEGMENTS[key].text}</p>
+              <div className="cards">
+                {cars.map((c) => (
+                  <button key={c.car.id} type="button" className="card" data-fit={c.fit} aria-pressed={c.car === car} onClick={() => { setChosen({ id: c.car.id, variant: null }); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }}>
+                    <CarThumb car={c.car} />
+                    <span className="card-title"><strong>{c.car.name}</strong><b>{c.score.has}/{c.score.of}</b></span>
+                    <span>{c.car.variants[c.variant]!.name}</span>
+                    <span>{c.fit === 'over' ? `${rupees(c.price - prefs.budget)} over budget` : `${rupees(c.price)} on-road`}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        {!matches.length && <p className="empty">No car matches. Clear the search or pick another company.</p>}
+      </section>
+
+      <footer className="notes">
+        {car.name} ex-showroom prices: {car.priceSource}. Versions sold: {car.versions}. Insurance and other fees are estimates. State tax uses published 2026
+        rates and can change, so ask the dealer for a final quote.
+      </footer>
+
+      {menuOpen && <FeatureMenu car={car} variant={variant} prefs={prefs} update={update} setImportance={setImportance} onClose={() => setMenuOpen(false)} />}
+    </>
+  )
+}
