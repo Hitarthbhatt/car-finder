@@ -78,6 +78,18 @@ describe('car list', () => {
   })
 })
 
+describe('starting groups', () => {
+  it('are the ones the owner picked', () => {
+    const names = (level: string) => FEATURES.filter((f) => f.importance === level).map((f) => f.id).sort()
+    expect(names('important')).toEqual(['air', 'cam', 'clim', 'cp', 'defog', 'descent', 'emir', 'esc', 'fold', 'led', 'rac', 'touch', 'tpms', 'wiper'])
+    expect(names('not')).toEqual(['awip', 'conn', 'cruise', 'dual', 'modes', 'paddle', 'pano', 'pseat', 'rails', 'spk', 'sun', 'tail', 'usbc'])
+    expect(names('good')).toHaveLength(19)
+  })
+  it('replace groups saved before they changed, but keep budget and state', () => {
+    expect(readPreferences('{"importance":{"cruise":"important"},"budget":12,"state":"Karnataka"}')).toMatchObject({ importance: {}, budget: 12, state: 'Karnataka' })
+  })
+})
+
 describe('safety ratings', () => {
   it('belong to a listed car and stay between 0 and 5 stars', () => {
     for (const [id, s] of Object.entries(SAFETY)) {
@@ -151,7 +163,7 @@ describe('pricing', () => {
 
 describe('matching', () => {
   const s = car('sierra')
-  it('scores important features by default', () => expect(scoreOf(s, 0, prefs())).toEqual({ has: 10, of: 14, unknown: 2 }))
+  it('scores important features by default', () => expect(scoreOf(s, 0, prefs())).toEqual({ has: 11, of: 14, unknown: 1 }))
   it('shows all 46 features until something is ticked', () => {
     expect(visibleFeatures(prefs())).toHaveLength(46)
     expect(visibleFeatures(prefs({ ticked: ['sun', 'cam'] })).map((f) => f.id)).toEqual(['cam', 'sun'])
@@ -190,7 +202,7 @@ describe('saved choices', () => {
     expect(readPreferences(null)).toEqual(DEFAULTS)
     expect(readPreferences('not json')).toEqual(DEFAULTS)
     expect(readPreferences('null')).toEqual(DEFAULTS)
-    expect(readPreferences('{"ticked":["cam","gone"],"importance":{"gone":"not","cam":"good","sun":"x"},"budget":999,"state":"Goa"}')).toEqual({ ...DEFAULTS, ticked: ['cam'], importance: { cam: 'good' } })
+    expect(readPreferences('{"groups":2,"ticked":["cam","gone"],"importance":{"gone":"not","cam":"good","sun":"x"},"budget":999,"state":"Goa"}')).toEqual({ ...DEFAULTS, ticked: ['cam'], importance: { cam: 'good' } })
   })
 })
 
