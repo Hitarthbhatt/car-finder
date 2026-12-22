@@ -23,6 +23,7 @@ export function CarThumb({ car }: { car: Car }) {
   return (
     <span className="thumb">
       {photo && !failed && <img src={fileUrl(photo.file, 330)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} />}
+      {!photo && <span className="no-photo">No photo yet</span>}
       {photo?.similar && <b className="similar">Similar car</b>}
     </span>
   )
@@ -33,8 +34,8 @@ export function CarPhoto({ car }: { car: Car }) {
   const photo = car.photos[index] ?? car.photos[0]
   return (
     <figure className="photo">
-      <div className="photo-frame">
-        {photo ? <LivePhoto key={photo.file} photo={photo} alt={`${car.brand} ${car.name}, ${photo.label}`} width={photo.width} /> : <p className="photo-message">No photo yet. Open the official page to see this car.</p>}
+      <div className="photo-frame" data-empty={!photo}>
+        {photo ? <LivePhoto key={photo.file} photo={photo} alt={`${car.brand} ${car.name}, ${photo.label}`} width={photo.width} /> : <p className="photo-message">No free photo of the current {car.name} yet. Use the link below to see it.</p>}
         {photo?.similar && <b className="similar">Similar car</b>}
       </div>
       <div className="photo-actions">

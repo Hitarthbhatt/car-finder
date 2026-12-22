@@ -312,9 +312,7 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.hondacarindia.com/",
-    photos: [
-      { label: "Front", file: "2022 Honda City ZX i-VTEC (India) front view (cropped).jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
-    ],
+    photos: [],
     variants: [
       { name: "V", exShowroom: 14.59, engine: "1.5 petrol, CVT" },
       { name: "ZX", exShowroom: 16.55, engine: "1.5 petrol, CVT" },
@@ -371,9 +369,7 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.hyundai.com/in/en",
-    photos: [
-      { label: "Front", file: "2021 Hyundai Alcazar 2.0 Signature (India) front view.png", by: "Hindi DriveSpark", licence: "CC BY 3.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
-    ],
+    photos: [],
     variants: [
       { name: "Prestige DCT 7 seat", exShowroom: 18.08, engine: "1.5 turbo petrol, DCT" },
     ],
@@ -553,9 +549,7 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.hyundai.com/in/en",
-    photos: [
-      { label: "Front", file: "2020 Hyundai i20 1.5 Asta (O) Diesel (India) front view.png", by: "The Drivers Hub", licence: "CC BY 3.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
-    ],
+    photos: [],
     variants: [
       { name: "Sportz", exShowroom: 8.88, engine: "1.2 petrol, CVT" },
       { name: "Sportz (O)", exShowroom: 9.32, engine: "1.2 petrol, CVT" },
@@ -1286,9 +1280,7 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://auto.mahindra.com/",
-    photos: [
-      { label: "Front", file: "2023 Mahindra XUV700 AX7L front.jpg", by: "LuvsMG481", licence: "CC BY-SA 4.0", width: 1280, note: "This is the XUV700, the name this car had before the 2026 update. The current front looks different." },
-    ],
+    photos: [],
     variants: [
       { name: "AX3", exShowroom: 17.88, engine: "2.0 turbo petrol, AT" },
       { name: "AX5", exShowroom: 19.38, engine: "2.0 turbo petrol, AT" },
@@ -1771,9 +1763,7 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.nexaexperience.com/",
-    photos: [
-      { label: "Front", file: "Maruti Suzuki XL6 (front).jpg", by: "Agratsa", licence: "CC BY-SA 4.0", width: 1280, note: "This photo is from 2020. The current car looks a little different." },
-    ],
+    photos: [],
     variants: [
       { name: "Zeta", exShowroom: 13.02, engine: "1.5 petrol, AT" },
       { name: "Alpha", exShowroom: 13.99, engine: "1.5 petrol, AT" },
@@ -1953,9 +1943,7 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.mgmotor.co.in/vehicles/mghector",
-    photos: [
-      { label: "Front", file: "MG(Morris Garages) Hector SUV in Jamshedpur, Jharkhand, India (Ank Kumar, Infosys Limited)) 01.jpg", by: "Ank Kumar", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
-    ],
+    photos: [],
     variants: [
       { name: "Petrol Smart Pro", exShowroom: 17.15, engine: "1.5 turbo petrol, CVT" },
       { name: "Petrol Sharp Pro", exShowroom: 18.75, engine: "1.5 turbo petrol, CVT" },
@@ -2447,9 +2435,7 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.skoda-auto.co.in/models/kushaq/kushaq",
-    photos: [
-      { label: "Front", file: "Skoda Kushaq Front.jpg", by: "Saiphani02", licence: "CC BY-SA 4.0", width: 1280, note: "This photo may show an older shape." },
-    ],
+    photos: [],
     variants: [
       { name: "Classic+ 1.0 TSI AT", exShowroom: 13.04, engine: "1.0 turbo petrol, AT" },
       { name: "Signature 1.0 TSI AT", exShowroom: 15.69, engine: "1.0 turbo petrol, AT" },
@@ -2636,9 +2622,7 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://cars.tatamotors.com/",
-    photos: [
-      { label: "Front", file: "Tata Altroz front 20230617.jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the shape sold before the 2025 update." },
-    ],
+    photos: [],
     variants: [
       { name: "Pure", exShowroom: 7.72, engine: "1.2 petrol, AMT" },
       { name: "Pure S", exShowroom: 8.02, engine: "1.2 petrol, AMT" },
@@ -2893,9 +2877,7 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://cars.tatamotors.com/",
-    photos: [
-      { label: "Front", file: "2020 Tata Nexon EV (India) front view.png", by: "DriveSpark", licence: "CC BY 3.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
-    ],
+    photos: [],
     variants: [
       { name: "Creative+ MR", exShowroom: 12.49, engine: "30 kWh battery, 275 km claimed range" },
       { name: "Creative 45", exShowroom: 14.34, engine: "45 kWh battery, 489 km claimed range" },
@@ -2956,9 +2938,7 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://cars.tatamotors.com/",
-    photos: [
-      { label: "Side", file: "Tata Punch Camo spotted at Visakhapatnam.jpg", by: "Adityamadhav83", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
-    ],
+    photos: [],
     variants: [
       { name: "Pure+", exShowroom: 7.8, engine: "1.2 petrol, AMT" },
       { name: "Pure+ S", exShowroom: 8.15, engine: "1.2 petrol, AMT" },
@@ -3202,9 +3182,7 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://cars.tatamotors.com/",
-    photos: [
-      { label: "Front", file: "2022 Tata Tiago XZA+ front 20230512.jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the older petrol Tiago." },
-    ],
+    photos: [],
     variants: [
       { name: "Smart 19", exShowroom: 6.99, engine: "19.2 kWh battery, 226 km claimed range" },
       { name: "Pure Plus 19", exShowroom: 8.64, engine: "19.2 kWh battery, 226 km claimed range" },
@@ -3263,9 +3241,7 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 5,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://cars.tatamotors.com/",
-    photos: [
-      { label: "Front", file: "Tata tigor.jpg", by: "Microrao", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the older petrol Tigor." },
-    ],
+    photos: [],
     variants: [
       { name: "XE", exShowroom: 12.49, engine: "26 kWh battery, 315 km claimed range" },
       { name: "XT", exShowroom: 12.99, engine: "26 kWh battery, 315 km claimed range" },
@@ -3985,9 +3961,7 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.hyundai.com/in/en",
-    photos: [
-      { label: "Front", file: "2023 Hyundai Exter SX (O).png", by: "Connect2Sam", licence: "CC BY 3.0", width: 680, note: "This photo shows the 2023 shape. The 2026 update looks a little different." },
-    ],
+    photos: [],
     variants: [
       { name: "HX3", exShowroom: 6.99, engine: "1.2 petrol, AMT" },
       { name: "HX4+", exShowroom: 8.14, engine: "1.2 petrol, AMT" },
@@ -4046,9 +4020,7 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.hyundai.com/in/en",
-    photos: [
-      { label: "Front", file: "2021 Hyundai Grand i10 Nios 1.0AT Standard red front view in Brunei.jpg", by: "AIMHO'S REBELLION 8490s", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows the shape sold before the 2023 update." },
-    ],
+    photos: [],
     variants: [
       { name: "Corporate", exShowroom: 7.21, engine: "1.2 petrol, AMT" },
       { name: "Sportz", exShowroom: 7.45, engine: "1.2 petrol, AMT" },
@@ -4108,9 +4080,7 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.hyundai.com/in/en",
-    photos: [
-      { label: "Front", file: "2020 Hyundai Aura Front.png", by: "Auto Zuto", licence: "CC BY-SA 4.0", width: 1000, note: "This photo shows the shape sold before the 2023 update." },
-    ],
+    photos: [],
     variants: [
       { name: "SX+", exShowroom: 8.42, engine: "1.2 petrol, AMT" },
     ],
@@ -4346,9 +4316,7 @@ export const MORE_CARS: CarData[] = [
     gstPercent: 18,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://cars.tatamotors.com/",
-    photos: [
-      { label: "Front", file: "2022 Tata Tiago XZA+ front 20230512.jpg", by: "Dairokkan9", licence: "CC BY-SA 4.0", width: 1280, note: "This photo shows an older shape. The current car looks different." },
-    ],
+    photos: [],
     variants: [
       { name: "Pure Plus A", exShowroom: 7.11, engine: "1.2 petrol, AMT" },
       { name: "Pure CNG", exShowroom: 7.13, engine: "1.2 petrol and CNG, AMT" },

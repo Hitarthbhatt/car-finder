@@ -300,9 +300,7 @@ const LIST: CarData[] = [
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.hondacarindia.com/honda-elevate",
-    photos: [
-      { label: "Front", file: "2023 Honda Elevate VX (India) front view.jpg", by: "Hulchul TV", licence: "CC BY 3.0", width: 960, note: "This photo shows the car before the 2026 update." },
-    ],
+    photos: [],
     variants: [
       { name: "V", exShowroom: 13.87, engine: "1.5 petrol, CVT" },
       { name: "VX", exShowroom: 15.47, engine: "1.5 petrol, CVT" },
@@ -426,9 +424,7 @@ const LIST: CarData[] = [
     gstPercent: 40,
     priceSource: "Autocar India, Dec 2026",
     officialUrl: "https://www.marutisuzuki.com/brezza",
-    photos: [
-      { label: "Front", file: "2022 Maruti Suzuki Brezza ZXi+ (India) front view 01.png", by: "DriveSpark", licence: "CC BY 3.0", width: 1280, note: "This photo shows the car before the 2026 update." },
-    ],
+    photos: [],
     variants: [
       { name: "VXi", exShowroom: 10.61, engine: "1.5 petrol, AT" },
       { name: "ZXi", exShowroom: 11.9, engine: "1.5 petrol, AT" },
