@@ -32,7 +32,7 @@ npm run build
 
 - Prices and features were typed in from published guides on 22 December 2026. They do not update by themselves.
 - Key facts come from Autocar India's page for each variant. "Not confirmed" means the page did not say, or gave a number that cannot be right.
-- On 23 Dec 2026 every value was compared with CarWale and CarDekho. Values that both of them showed as wrong were corrected, and the company brochure decided when it was available.
+- On 23 Dec 2026 every value was compared with CarWale and CarDekho. Values that both of them showed as wrong were corrected, and the company brochure decided when it was available. Values where the two sites disagreed were settled the same way. Where no brochure gave an answer, the old value stayed.
 - Driven wheels and traction control were compared with CarWale, because Autocar India's page often said "No" for traction control on cars that have it. RPM comes from Autocar India, with a few corrections from the check above.
 - Rajasthan tax is 9% up to 1200 cc and 10% above, plus a 12.5% surcharge on that tax and ₹2,500 green tax. Electric cars pay no road tax there.
 - Insurance (4.2%) and other fees (₹15,000) are estimates.
